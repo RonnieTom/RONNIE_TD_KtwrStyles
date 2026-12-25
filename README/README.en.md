@@ -8,7 +8,7 @@
 > weapon-handling animations, chosen independently by each player and applied automatically based on
 > the weapon in hand, stealth state and cover state.
 
-**Version** 1.3.0 · **Requires** ox_lib · **Optional** inventory / menu / notification libraries · **Author** RONNIE TOM (TT) · **License** [CC BY-NC-SA 4.0](../LICENSE)
+**Version** 1.3.0 · **Author** RONNIE TOM (TT) · **License** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## Contents
 
@@ -372,6 +372,7 @@ This repository is licensed under the **Creative Commons Attribution-NonCommerci
 - You must give credit to **RONNIE TOM (TT)**.
 - You may not use the material for commercial purposes.
 - If you remix or adapt the material, you must distribute your contributions under the same license.
+- Any modified copy must keep the original resource name `RONNIE_TD_KtwrStyles`. Do not rename it.
 
 See [LICENSE](../LICENSE) for the official terms.
 The author's additional statement is in [LICENSE-CUSTOM](../LICENSE-CUSTOM).
@@ -382,10 +383,10 @@ Animation and image assets belong to their original authors and are not covered 
 ## Credits & notice
 
 - **Animations**: Ko's Tactical Weapon Reanimations 1.2.0 by **Mr.KobraX** ([LCPDFR page](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)).
-  This project re-packs the animation data (unique hashes + clipsets) for integration only; all animation rights belong to the original author — follow the terms of the original resource.
+  The animations in this resource were re-packed and re-categorized by **RONNIE TOM (TT)**. They are not the same as the original KTWR pack. All animation rights belong to the original author — follow the terms of the original resource.
 - **Image assets**: gameplay screenshots / GIFs in `docs/media/` come from the [LCPDFR page](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) gallery; the style previews come from the `[Preview]` images inside the original pack. All image rights belong to the original author.
 - **Script**: RONNIE TOM (TT).
-- **Notice**: This resource is released for free and may be used on any FiveM server. Please follow the license terms.
+- **Notice**: This resource is released for free and may be used on any FiveM server. Please follow the license terms. Modified copies must keep the original name `RONNIE_TD_KtwrStyles`.
 
 **Changelog**: release notes are published on the [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) page.
 

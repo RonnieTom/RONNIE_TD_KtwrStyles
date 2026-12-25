@@ -8,7 +8,7 @@
 > tácticas de manejo de armas, elegidas de forma independiente por cada jugador y aplicadas automáticamente según
 > el arma en mano, el estado de sigilo y el estado de cobertura.
 
-**Versión** 1.3.0 · **Requiere** ox_lib · **Opcional** inventario / librerías de menús / notificaciones · **Autor** RONNIE TOM (TT) · **Licencia** [CC BY-NC-SA 4.0](../LICENSE)
+**Versión** 1.3.0 · **Autor** RONNIE TOM (TT) · **Licencia** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## Contenido
 
@@ -372,6 +372,7 @@ Este repositorio se publica bajo la licencia pública **Creative Commons Attribu
 - Debes dar crédito a **RONNIE TOM (TT)**.
 - No puedes usarlo con fines comerciales.
 - Si lo modificas, debes distribuir tu contribución bajo la misma licencia.
+- Cualquier copia modificada debe conservar el nombre original del recurso `RONNIE_TD_KtwrStyles`. No lo renombres.
 
 Consulta [LICENSE](../LICENSE) para ver los términos oficiales.
 La declaración adicional del autor está en [LICENSE-CUSTOM](../LICENSE-CUSTOM).
@@ -382,10 +383,10 @@ Las animaciones y las imágenes pertenecen a sus autores originales y no están 
 ## Créditos y aviso
 
 - **Animaciones**: Ko's Tactical Weapon Reanimations 1.2.0, de **Mr.KobraX** ([página de LCPDFR](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)).
-  Este proyecto solo reempaqueta los datos de animación (hashes únicos + clipsets) para su integración; todos los derechos de las animaciones pertenecen al autor original — respeta las condiciones del recurso original.
+  Las animaciones de este recurso fueron reempaquetadas y recategorizadas por **RONNIE TOM (TT)**. No son iguales al pack KTWR original. Todos los derechos de las animaciones pertenecen al autor original — respeta las condiciones del recurso original.
 - **Recursos de imagen**: las capturas de juego y los GIF de `docs/media/` proceden de la galería de la [página de LCPDFR](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/); las vistas previas de estilos proceden de las imágenes `[Preview]` del paquete original. Todos los derechos de las imágenes pertenecen al autor original.
 - **Script**: RONNIE TOM (TT).
-- **Aviso**: este recurso se publica de forma gratuita y puede usarse en cualquier servidor de FiveM. Respeta los términos de la licencia.
+- **Aviso**: este recurso se publica de forma gratuita y puede usarse en cualquier servidor de FiveM. Respeta los términos de la licencia. Las copias modificadas deben conservar el nombre original `RONNIE_TD_KtwrStyles`.
 
 **Registro de cambios**: las notas de la versión se publican en la página de [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases).
 

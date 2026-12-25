@@ -8,7 +8,7 @@
 > 戦術的な武器操作アニメーションを搭載し、プレイヤーごとに個別に選択でき、手にしている武器、ステルス状態、
 > カバー状態に応じて自動的に適用されます。
 
-**バージョン** 1.3.0 · **必須** ox_lib · **オプション** インベントリ / メニュー / 通知ライブラリ · **作者** RONNIE TOM (TT) · **ライセンス** [CC BY-NC-SA 4.0](../LICENSE)
+**バージョン** 1.3.0 · **作者** RONNIE TOM (TT) · **ライセンス** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## 目次
 
@@ -372,6 +372,7 @@ RONNIE_TD_KtwrStyles/
 - 作者名 **RONNIE TOM (TT)** を表示する必要があります。
 - 商用利用はできません。
 - 改変した場合は、同じライセンスで配布する必要があります。
+- 改変版でも元のリソース名 `RONNIE_TD_KtwrStyles` を維持する必要があります。名前の変更はできません。
 
 正式な条件は [LICENSE](../LICENSE) を参照してください。
 作者の補足声明は [LICENSE-CUSTOM](../LICENSE-CUSTOM) にあります。
@@ -381,10 +382,10 @@ RONNIE_TD_KtwrStyles/
 
 ## クレジットと注意事項
 
-- **アニメーション**：Ko's Tactical Weapon Reanimations 1.2.0（作者：**Mr.KobraX**、[LCPDFR ページ](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)）。本プロジェクトは統合のみを目的として、アニメーションデータ（一意化したハッシュ + clipset）を再パッケージしたものです。アニメーションの権利はすべて原作者に帰属します。元リソースの利用規約に従ってください。
+- **アニメーション**：Ko's Tactical Weapon Reanimations 1.2.0（作者：**Mr.KobraX**、[LCPDFR ページ](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)）。このリソースのアニメーションは **RONNIE TOM (TT)** が再パッケージし、再分類したものです。オリジナルの KTWR パックとは同じではありません。アニメーションの権利はすべて原作者に帰属します。元リソースの利用規約に従ってください。
 - **画像素材**：`docs/media/` のゲームプレイスクリーンショット / GIF は [LCPDFR ページ](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) のギャラリーから、スタイルプレビューはオリジナルパック内の `[Preview]` 画像から引用しています。画像の権利はすべて原作者に帰属します。
 - **スクリプト**：RONNIE TOM (TT)。
-- **注意事項**：本リソースは無料で公開されており、どの FiveM サーバーでも使用できます。ライセンス条件に従ってください。
+- **注意事項**：本リソースは無料で公開されており、どの FiveM サーバーでも使用できます。ライセンス条件に従ってください。改変版でも元の名前 `RONNIE_TD_KtwrStyles` を維持し、名前を変更しないでください。
 
 **変更履歴**：リリースノートは [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) ページで公開されています。
 

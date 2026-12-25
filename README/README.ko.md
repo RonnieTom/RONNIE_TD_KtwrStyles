@@ -8,7 +8,7 @@
 > 전술 무기 조작 애니메이션 41종을 담고 있으며, 플레이어마다 따로 고를 수 있고
 > 손에 든 무기, 은신 상태, 엄폐 상태에 따라 자동으로 적용됩니다.
 
-**버전** 1.3.0 · **필수** ox_lib · **선택** 인벤토리 / 메뉴 / 알림 라이브러리 · **제작자** RONNIE TOM (TT) · **라이선스** [CC BY-NC-SA 4.0](../LICENSE)
+**버전** 1.3.0 · **제작자** RONNIE TOM (TT) · **라이선스** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## 목차
 
@@ -373,6 +373,7 @@ RONNIE_TD_KtwrStyles/
 - 제작자 이름 **RONNIE TOM (TT)** 를 표시해야 합니다.
 - 상업적으로 사용할 수 없습니다.
 - 수정한 내용을 배포할 때는 같은 라이선스를 써야 합니다.
+- 수정본도 원래 리소스 이름 `RONNIE_TD_KtwrStyles` 를 유지해야 합니다. 이름을 바꾸면 안 됩니다.
 
 공식 조건은 [LICENSE](../LICENSE) 를 보세요.
 제작자의 추가 선언은 [LICENSE-CUSTOM](../LICENSE-CUSTOM) 에 있습니다.
@@ -383,10 +384,10 @@ RONNIE_TD_KtwrStyles/
 ## 크레딧 및 안내
 
 - **애니메이션**: Ko's Tactical Weapon Reanimations 1.2.0 — 제작자 **Mr.KobraX** ([LCPDFR 페이지](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)).
-  이 프로젝트는 통합을 위해 애니메이션 데이터(고유 해시 + clipset)만 다시 묶었습니다. 애니메이션 권리는 모두 원작자에게 있습니다. 원본 리소스 이용 조건을 지켜 주세요.
+  이 리소스의 애니메이션은 **RONNIE TOM (TT)** 가 다시 묶고 다시 분류한 것입니다. 원본 KTWR 팩과 같지 않습니다. 애니메이션 권리는 모두 원작자에게 있습니다. 원본 리소스 이용 조건을 지켜 주세요.
 - **이미지 소재**: `docs/media/` 의 게임 스크린샷 / GIF 는 [LCPDFR 페이지](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) 갤러리에서, 스타일 미리보기는 원본 팩의 `[Preview]` 이미지에서 가져왔습니다. 이미지 권리는 모두 원작자에게 있습니다.
 - **스크립트**: RONNIE TOM (TT).
-- **안내**: 이 리소스는 무료로 배포되며, 어떤 FiveM 서버에서든 사용할 수 있습니다. 라이선스 조건을 지켜 주세요.
+- **안내**: 이 리소스는 무료로 배포되며, 어떤 FiveM 서버에서든 사용할 수 있습니다. 라이선스 조건을 지켜 주세요. 수정본도 원래 이름 `RONNIE_TD_KtwrStyles` 를 유지해야 하며, 이름을 바꾸면 안 됩니다.
 
 **변경 기록**: 릴리스 노트는 [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) 페이지에 있습니다.
 

@@ -4,6 +4,8 @@ This file is the author's additional statement. The binding public license for t
 Applies to the scripts, configs, and documentation written by the author of this repository.
 
 Animation assets come from Ko's Tactical Weapon Reanimations by Mr.KobraX.
+The animations in this resource were re-packed and re-categorized by RONNIE TOM (TT).
+They are not the same as the original KTWR pack.
 Image assets come from the LCPDFR page and the original pack.
 Those assets remain the property of their original authors. Follow the original resource terms.
 This statement does not cover those third-party assets.
@@ -15,6 +17,7 @@ This statement does not cover those third-party assets.
 
 2. You must
    - Keep the author credit: RONNIE TOM (TT).
+   - Keep the original resource name: RONNIE_TD_KtwrStyles.
    - Keep this license file and the original credits.
    - If you modify it and continue to use, publish, or share it, you must publish the modified files for others.
    - Keep modified versions under this same license.
@@ -22,4 +25,5 @@ This statement does not cover those third-party assets.
 3. You may not
    - Use this resource commercially.
    - Sell, charge money for, or resell this resource.
+   - Rename the resource. Any modified copy must keep the original name RONNIE_TD_KtwrStyles.
    - Republish it without the author credit.

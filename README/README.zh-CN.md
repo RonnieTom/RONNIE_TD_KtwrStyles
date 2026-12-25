@@ -7,7 +7,7 @@
 > FiveM 武器动作风格插件 —— 基于 **Ko's Tactical Weapon Reanimations（KTWR）** 的 41 套战术持枪动作，
 > **每个玩家独立自选**，按手持武器 / 潜行 / 掩体状态自动切换。
 
-**版本** 1.3.0 · **依赖** ox_lib · **可选** ox_inventory 等背包 / 多种菜单与通知库 · **作者** RONNIE TOM (TT) · **许可证** [CC BY-NC-SA 4.0](../LICENSE)
+**版本** 1.3.0 · **作者** RONNIE TOM (TT) · **许可证** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## 目录
 
@@ -371,6 +371,7 @@ RONNIE_TD_KtwrStyles/
 - 必须署名 **RONNIE TOM (TT)**。
 - 不可以商业使用。
 - 如果修改后再发布，必须继续使用同一许可证。
+- 修改后的版本必须保留原来的资源名 `RONNIE_TD_KtwrStyles`，不可以改名。
 
 官方条款见 [LICENSE](../LICENSE)。
 作者的补充声明见 [LICENSE-CUSTOM](../LICENSE-CUSTOM)。
@@ -381,11 +382,11 @@ RONNIE_TD_KtwrStyles/
 ## 致谢与声明
 
 - **动画**：Ko's Tactical Weapon Reanimations 1.2.0 —— 作者 **Mr.KobraX**（[LCPDFR 原帖](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)）。
-  本项目对动画数据做了哈希唯一化与 clipset 重打包，仅作整合；动画版权归原作者所有，请遵守原资源使用条款。
+  本资源里的动作由 **RONNIE TOM (TT)** 重新打包并重新分类，和原版 KTWR 并不相同。动画版权归原作者所有，请遵守原资源使用条款。
 - **图片素材**：`docs/media/` 下的游戏截图 / GIF 来自 [LCPDFR 原帖](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) 的截图库；
   风格预览来自原版包内 `[Preview]` 图。图片版权归原作者所有。
 - **脚本**：RONNIE TOM (TT)。
-- **声明**：本资源免费发布，可自由用于 FiveM 服务器；请遵守许可证条款。
+- **声明**：本资源免费发布，可自由用于 FiveM 服务器；请遵守许可证条款。修改后的版本必须保留原来的名字 `RONNIE_TD_KtwrStyles`，不可以改名。
 
 **更新日志**：发布说明见 [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) 页面。
 
