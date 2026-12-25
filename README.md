@@ -387,7 +387,7 @@ Animation and image assets belong to their original authors and are not covered 
   The animations in this resource were re-packed and re-categorized by **RONNIE TOM (TT)**. They are not the same as the original KTWR pack. All animation rights belong to the original author — follow the terms of the original resource.
 - **Image assets**: gameplay screenshots / GIFs in `docs/media/` come from the [LCPDFR page](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) gallery; the style previews come from the `[Preview]` images inside the original pack. All image rights belong to the original author.
 - **Script**: RONNIE TOM (TT).
-- **Thanks**: **Echo911LA - CN** for server testing.
+- **Thanks**: [**Echo911LA - CN**](https://servers.fivem.net/servers/detail/dg3g9a3) for server testing.
 - **Notice**: This resource is released for free and may be used on any FiveM server. Please follow the license terms. Modified copies must keep the original name `RONNIE_TD_KtwrStyles`.
 
 **Changelog**: release notes are published on the [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) page.

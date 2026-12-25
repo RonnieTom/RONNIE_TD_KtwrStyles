@@ -389,7 +389,7 @@ RONNIE_TD_KtwrStyles/
   حركات هذا المورد أعاد **RONNIE TOM (TT)** تغليفها وتصنيفها. وهي ليست مطابقة لحزمة KTWR الأصلية. جميع حقوق الحركات للمؤلف الأصلي — التزم بشروط المورد الأصلي.
 - **الصور**: لقطات اللعب والصور المتحركة في `docs/media/` مأخوذة من معرض [صفحة LCPDFR](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)؛ ومعاينات الأساليب من صور `[Preview]` داخل الحزمة الأصلية. جميع حقوق الصور للمؤلف الأصلي.
 - **السكربت**: RONNIE TOM (TT).
-- **شكر**: **Echo911LA - CN** على اختبار الخادم.
+- **شكر**: [**Echo911LA - CN**](https://servers.fivem.net/servers/detail/dg3g9a3) على اختبار الخادم.
 - **تنويه**: هذا المورد منشور مجانًا ويمكن استخدامه على أي خادم FiveM. التزم بشروط الترخيص. يجب أن تحتفظ النسخ المعدّلة بالاسم الأصلي `RONNIE_TD_KtwrStyles`.
 
 **سجل التغييرات**: ملاحظات الإصدار منشورة في صفحة [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases).
