@@ -332,7 +332,7 @@ RONNIE_TD_KtwrStyles/
 │  └─ main.lua                 校验 + state bag
 ├─ data/clip_sets.xml          41 个 clipset（fwClipSetManager）
 ├─ stream/                     41 个动画字典（ktwr_*.ycd）
-├─ docs/media/                 README 用的截图 / GIF（来自 LCPDFR 原帖与 KTWR 原包）
+├─ docs/media/                 截图 / GIF 素材（来自 LCPDFR 原帖与 KTWR 原包）
 └─ README.md
 ```
 

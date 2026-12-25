@@ -705,7 +705,7 @@ CreateThread(function()
     if hasSelection(selection) then ensureStealthWatcher() end
 end)
 
--- ox_lib cache：武器 / ped / 车辆 变化时（事件驱动，不是我们的循环）
+-- ox_lib cache：武器 / ped / 车辆 变化时触发（事件驱动，无轮询）
 lib.onCache('weapon', function()
     pushResolved()
 end)
