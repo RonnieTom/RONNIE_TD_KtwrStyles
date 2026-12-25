@@ -1,0 +1,66 @@
+-- 自动生成：KTWR 武器动作风格（ox_lib 菜单）
+Config = {
+    -- 武器组不在手枪/步枪里、但仍要套持枪姿势的白名单
+    -- pistol = 手枪姿势，rifle = 步枪姿势
+    WeaponPoseWhitelist = {
+        [`WEAPON_PEPPERSPRAY`] = 'pistol',
+        [`WEAPON_ANTIDOTE`] = 'pistol',
+    },
+    UpdateInterval = 500,
+    OtherInterval = 2000,
+    ClipsetLoadTimeout = 10000,
+    ClipsetRetryInterval = 2000,
+    UnarmedStealth = 'ktwr_stealth_unarmed',
+    Categories = {
+        { key = 'pistolMove', label = '手枪 · 移动', styles = {
+            { label = 'SUL姿势', clipset = 'ktwr_p_move_positionsul' },
+            { label = '低警戒', clipset = 'ktwr_p_move_lowready' },
+            { label = '低警戒+高位奔跑', clipset = 'ktwr_p_move_lowreadyhighrun' },
+            { label = '压缩低警戒', clipset = 'ktwr_p_move_compressedlowready' },
+            { label = '压缩低警戒+单手奔跑', clipset = 'ktwr_p_move_compressedlowready1handrun' },
+            { label = '双手胸前预备', clipset = 'ktwr_p_move_chestreadywith2hand' },
+            { label = '双手胸前预备+低位奔跑', clipset = 'ktwr_p_move_chestreadywith2handlowrun' },
+            { label = '太阳穴贴枪', clipset = 'ktwr_p_move_templeindex' },
+            { label = '太阳穴贴枪+低位奔跑', clipset = 'ktwr_p_move_templeindexlowrun' },
+            { label = '太阳穴贴枪+高位奔跑', clipset = 'ktwr_p_move_templeindexhighrun' },
+            { label = '胸前预备', clipset = 'ktwr_p_move_chestready' },
+            { label = '腰际放松', clipset = 'ktwr_p_move_beltrelaxed' },
+        } },
+        { key = 'rifleMove', label = '步枪 · 移动', styles = {
+            { label = 'SUL姿势', clipset = 'ktwr_r_move_positionsul' },
+            { label = 'SUL姿势+枪带冲刺', clipset = 'ktwr_r_move_positionsulslingsprint' },
+            { label = 'SUL姿势+高位持枪冲刺', clipset = 'ktwr_r_move_positionsulhighportsprint' },
+            { label = '低警戒', clipset = 'ktwr_r_move_lowready' },
+            { label = '低警戒+枪带冲刺', clipset = 'ktwr_r_move_lowreadyslingsprint' },
+            { label = '低警戒+高位持枪冲刺', clipset = 'ktwr_r_move_lowreadyhighportsprint' },
+            { label = '放松抱枪', clipset = 'ktwr_r_move_relaxedcradle' },
+            { label = '放松抱枪+枪带冲刺', clipset = 'ktwr_r_move_relaxedcradleslingsprint' },
+            { label = '放松抱枪+高位持枪冲刺', clipset = 'ktwr_r_move_relaxedcradlehighportsprint' },
+            { label = '枪带下垂', clipset = 'ktwr_r_move_slingdown' },
+            { label = '枪带放松', clipset = 'ktwr_r_move_slingrelaxed' },
+            { label = '枪带放松+枪带冲刺', clipset = 'ktwr_r_move_slingrelaxedslingsprint' },
+            { label = '枪带放松+高位持枪冲刺', clipset = 'ktwr_r_move_slingrelaxedhighportsprint' },
+            { label = '枪带高位', clipset = 'ktwr_r_move_slinghigh' },
+            { label = '标准低警戒', clipset = 'ktwr_r_move_standardlowready' },
+            { label = '标准低警戒+枪带冲刺', clipset = 'ktwr_r_move_standardlowreadyslingsprint' },
+            { label = '标准低警戒+高位持枪冲刺', clipset = 'ktwr_r_move_standardlowreadyhighportsprint' },
+            { label = '高位持枪', clipset = 'ktwr_r_move_highport' },
+        } },
+        { key = 'pistolStealth', label = '手枪 · 潜行', styles = {
+            { label = 'SUL+压缩行走', clipset = 'ktwr_p_stealth_positionsulcompressedwalk' },
+            { label = 'SUL姿势', clipset = 'ktwr_p_stealth_positionsul' },
+            { label = '冷静下压', clipset = 'ktwr_p_stealth_calmdown' },
+            { label = '压缩+SUL行走', clipset = 'ktwr_p_stealth_compressedsulwalk' },
+            { label = '压缩预备', clipset = 'ktwr_p_stealth_compressedready' },
+            { label = '高警戒', clipset = 'ktwr_p_stealth_highready' },
+        } },
+        { key = 'rifleStealth', label = '步枪 · 潜行', styles = {
+            { label = '低警戒', clipset = 'ktwr_r_stealth_lowready' },
+            { label = '高警戒', clipset = 'ktwr_r_stealth_highready' },
+        } },
+        { key = 'cover', label = '手枪 · 掩体', styles = {
+            { label = 'SUL姿势', clipset = 'ktwr_cover_positionsul' },
+            { label = '太阳穴贴枪', clipset = 'ktwr_cover_templeindex' },
+        } },
+    },
+}

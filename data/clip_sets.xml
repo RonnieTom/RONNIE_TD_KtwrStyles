@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fwClipSetManager>
+  <clipSets>
+    <Item type="fwClipSet" key="ktwr_cover_positionsul">
+      <fallbackId>cover@move@ai@base@1h</fallbackId>
+      <clipDictionaryName>ktwr_cover_positionsul</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+    <Item type="fwClipSet" key="ktwr_cover_templeindex">
+      <fallbackId>cover@move@ai@base@1h</fallbackId>
+      <clipDictionaryName>ktwr_cover_templeindex</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_beltrelaxed">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_beltrelaxed</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_chestready">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_chestready</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_chestreadywith2hand">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_chestreadywith2hand</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_chestreadywith2handlowrun">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_chestreadywith2handlowrun</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_compressedlowready">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_compressedlowready</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_compressedlowready1handrun">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_compressedlowready1handrun</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_lowready">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_lowready</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_lowreadyhighrun">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_lowreadyhighrun</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_positionsul">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_positionsul</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_templeindex">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_templeindex</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_templeindexhighrun">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_templeindexhighrun</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_move_templeindexlowrun">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_move_templeindexlowrun</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasFireAnim</Item>
+        <Item>HasIdleAnim</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_stealth_calmdown">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_stealth_calmdown</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_stealth_compressedsulwalk">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_stealth_compressedsulwalk</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_stealth_compressedready">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_stealth_compressedready</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_stealth_highready">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_stealth_highready</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_stealth_positionsul">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_stealth_positionsul</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+    <Item type="fwClipSet" key="ktwr_p_stealth_positionsulcompressedwalk">
+      <fallbackId>weapons@pistol@</fallbackId>
+      <clipDictionaryName>ktwr_p_stealth_positionsulcompressedwalk</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_highport">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_highport</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_lowready">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_lowready</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_lowreadyhighportsprint">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_lowreadyhighportsprint</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_lowreadyslingsprint">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_lowreadyslingsprint</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_positionsul">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_positionsul</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_positionsulhighportsprint">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_positionsulhighportsprint</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_positionsulslingsprint">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_positionsulslingsprint</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_relaxedcradle">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_relaxedcradle</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_relaxedcradlehighportsprint">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_relaxedcradlehighportsprint</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_relaxedcradleslingsprint">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_relaxedcradleslingsprint</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_slingdown">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_slingdown</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_slinghigh">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_slinghigh</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_slingrelaxed">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_slingrelaxed</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_slingrelaxedhighportsprint">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_slingrelaxedhighportsprint</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_slingrelaxedslingsprint">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_slingrelaxedslingsprint</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_standardlowready">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_standardlowready</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_standardlowreadyhighportsprint">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_standardlowreadyhighportsprint</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_move_standardlowreadyslingsprint">
+      <fallbackId>weapons@rifle@lo@carbine</fallbackId>
+      <clipDictionaryName>ktwr_r_move_standardlowreadyslingsprint</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags>
+        <Item>UseAdditives</Item>
+        <Item>HasIdleAnim</Item>
+        <Item>HasWeaponSprint</Item>
+      </moveNetworkFlags>
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_stealth_highready">
+      <fallbackId>weapons@rifle@</fallbackId>
+      <clipDictionaryName>ktwr_r_stealth_highready</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+    <Item type="fwClipSet" key="ktwr_r_stealth_lowready">
+      <fallbackId>weapons@rifle@</fallbackId>
+      <clipDictionaryName>ktwr_r_stealth_lowready</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+    <Item type="fwClipSet" key="ktwr_stealth_unarmed">
+      <fallbackId>move_ped_strafing_stealth</fallbackId>
+      <clipDictionaryName>ktwr_stealth_unarmed</clipDictionaryName>
+      <clipItems />
+      <moveNetworkFlags />
+    </Item>
+  </clipSets>
+</fwClipSetManager>
