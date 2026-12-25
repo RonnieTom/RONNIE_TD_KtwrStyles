@@ -2,7 +2,7 @@
 
 🌐 **Language:** **English** | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [Español](README.es.md) | [العربية](README.ar.md)
 
-![KTWR · Ko's Tactical Weapon Reanimations](../docs/media/ktwr-banner.jpg)
+![KTWR · Ko's Tactical Weapon Reanimations](../docs/media/ktwr-banner.png)
 
 > A FiveM weapon animation system built on **Ko's Tactical Weapon Reanimations (KTWR)** — 41 tactical
 > weapon-handling animations, chosen independently by each player and applied automatically based on

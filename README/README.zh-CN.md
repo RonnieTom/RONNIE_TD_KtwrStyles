@@ -2,7 +2,7 @@
 
 🌐 **语言 / Language:** [English](README.en.md) | **简体中文** | [한국어](README.ko.md) | [日本語](README.ja.md) | [Español](README.es.md) | [العربية](README.ar.md)
 
-![KTWR · Ko's Tactical Weapon Reanimations](../docs/media/ktwr-banner.jpg)
+![KTWR · Ko's Tactical Weapon Reanimations](../docs/media/ktwr-banner.png)
 
 > FiveM 武器动作风格插件 —— 基于 **Ko's Tactical Weapon Reanimations（KTWR）** 的 41 套战术持枪动作，
 > **每个玩家独立自选**，按手持武器 / 潜行 / 掩体状态自动切换。

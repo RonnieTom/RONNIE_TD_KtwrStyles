@@ -2,7 +2,7 @@
 
 🌐 **언어 / Language:** [English](README.en.md) | [简体中文](README.zh-CN.md) | **한국어** | [日本語](README.ja.md) | [Español](README.es.md) | [العربية](README.ar.md)
 
-![KTWR · Ko's Tactical Weapon Reanimations](../docs/media/ktwr-banner.jpg)
+![KTWR · Ko's Tactical Weapon Reanimations](../docs/media/ktwr-banner.png)
 
 > **Ko's Tactical Weapon Reanimations (KTWR)** 를 바탕으로 만든 FiveM 무기 애니메이션 시스템입니다.
 > 전술 무기 조작 애니메이션 41종을 담고 있으며, 플레이어마다 따로 고를 수 있고

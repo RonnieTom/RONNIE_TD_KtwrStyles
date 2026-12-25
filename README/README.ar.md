@@ -4,7 +4,7 @@
 
 🌐 **اللغة / Language:** [English](README.en.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [Español](README.es.md) | **العربية**
 
-![KTWR · Ko's Tactical Weapon Reanimations](../docs/media/ktwr-banner.jpg)
+![KTWR · Ko's Tactical Weapon Reanimations](../docs/media/ktwr-banner.png)
 
 > نظام حركات أسلحة لـ FiveM مبني على **Ko's Tactical Weapon Reanimations (KTWR)** — 41 حركة تكتيكية لحمل السلاح،
 > يختارها كل لاعب بشكل مستقل، وتُطبَّق تلقائيًا حسب السلاح في اليد وحالة التخفي وحالة الاحتماء.
