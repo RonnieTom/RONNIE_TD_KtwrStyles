@@ -8,7 +8,7 @@
 > 戦術的な武器操作アニメーションを搭載し、プレイヤーごとに個別に選択でき、手にしている武器、ステルス状態、
 > カバー状態に応じて自動的に適用されます。
 
-**バージョン** 1.3.0 · **作者** RONNIE TOM (TT) · **ライセンス** [CC BY-NC-SA 4.0](../LICENSE)
+**バージョン** 1.0.1 · **作者** RONNIE TOM (TT) · **ライセンス** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## 目次
 
@@ -336,6 +336,7 @@ RONNIE_TD_KtwrStyles/
 │     ├─ notify.lua            通知アダプター
 │     └─ inventory.lua         インベントリアダプター
 ├─ server/
+│  ├─ banner.lua               起動バナー + 更新チェック
 │  └─ main.lua                 検証 + state bag
 ├─ data/clip_sets.xml          41 個の clipset（fwClipSetManager）
 ├─ stream/                     41 個のアニメーションディクショナリ（ktwr_*.ycd）

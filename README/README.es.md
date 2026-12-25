@@ -8,7 +8,7 @@
 > tácticas de manejo de armas, elegidas de forma independiente por cada jugador y aplicadas automáticamente según
 > el arma en mano, el estado de sigilo y el estado de cobertura.
 
-**Versión** 1.3.0 · **Autor** RONNIE TOM (TT) · **Licencia** [CC BY-NC-SA 4.0](../LICENSE)
+**Versión** 1.0.1 · **Autor** RONNIE TOM (TT) · **Licencia** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## Contenido
 
@@ -336,6 +336,7 @@ RONNIE_TD_KtwrStyles/
 │     ├─ notify.lua            adaptador de notificaciones
 │     └─ inventory.lua         adaptador de inventario
 ├─ server/
+│  ├─ banner.lua               banner de inicio + comprobación de actualizaciones
 │  └─ main.lua                 validación + state bag
 ├─ data/clip_sets.xml          41 clipsets (fwClipSetManager)
 ├─ stream/                     41 diccionarios de animación (ktwr_*.ycd)

@@ -4,7 +4,7 @@ lua54 'yes'
 
 author 'RONNIE TOM (TT)'
 description 'RONNIE_TD_KtwrStyles · KTWR weapon animation styles (player-selectable, ox_lib menu)'
-version '1.3.0'
+version '1.0.1'
 
 dependencies { 'ox_lib' }
 
@@ -34,5 +34,6 @@ client_scripts {
 }
 
 server_scripts {
+    'server/banner.lua',
     'server/main.lua',
 }

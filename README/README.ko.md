@@ -8,7 +8,7 @@
 > 전술 무기 조작 애니메이션 41종을 담고 있으며, 플레이어마다 따로 고를 수 있고
 > 손에 든 무기, 은신 상태, 엄폐 상태에 따라 자동으로 적용됩니다.
 
-**버전** 1.3.0 · **제작자** RONNIE TOM (TT) · **라이선스** [CC BY-NC-SA 4.0](../LICENSE)
+**버전** 1.0.1 · **제작자** RONNIE TOM (TT) · **라이선스** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## 목차
 
@@ -337,6 +337,7 @@ RONNIE_TD_KtwrStyles/
 │     ├─ notify.lua            알림 어댑터
 │     └─ inventory.lua         인벤토리 어댑터
 ├─ server/
+│  ├─ banner.lua               시작 배너 + 업데이트 확인
 │  └─ main.lua                 검사 + state bag
 ├─ data/clip_sets.xml          clipset 41개 (fwClipSetManager)
 ├─ stream/                     애니메이션 사전 41개 (ktwr_*.ycd)

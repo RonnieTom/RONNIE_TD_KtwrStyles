@@ -8,7 +8,7 @@
 > weapon-handling animations, chosen independently by each player and applied automatically based on
 > the weapon in hand, stealth state and cover state.
 
-**Version** 1.3.0 · **Author** RONNIE TOM (TT) · **License** [CC BY-NC-SA 4.0](LICENSE)
+**Version** 1.0.1 · **Author** RONNIE TOM (TT) · **License** [CC BY-NC-SA 4.0](LICENSE)
 
 ## Contents
 
@@ -336,6 +336,7 @@ RONNIE_TD_KtwrStyles/
 │     ├─ notify.lua            notification adapter
 │     └─ inventory.lua         inventory adapter
 ├─ server/
+│  ├─ banner.lua               startup banner + update check
 │  └─ main.lua                 validation + state bag
 ├─ data/clip_sets.xml          41 clipsets (fwClipSetManager)
 ├─ stream/                     41 animation dictionaries (ktwr_*.ycd)

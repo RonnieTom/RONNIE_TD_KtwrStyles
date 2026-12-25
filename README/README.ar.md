@@ -9,7 +9,7 @@
 > نظام حركات أسلحة لـ FiveM مبني على **Ko's Tactical Weapon Reanimations (KTWR)** — 41 حركة تكتيكية لحمل السلاح،
 > يختارها كل لاعب بشكل مستقل، وتُطبَّق تلقائيًا حسب السلاح في اليد وحالة التخفي وحالة الاحتماء.
 
-**الإصدار** 1.3.0 · **المؤلف** RONNIE TOM (TT) · **الترخيص** [CC BY-NC-SA 4.0](../LICENSE)
+**الإصدار** 1.0.1 · **المؤلف** RONNIE TOM (TT) · **الترخيص** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## المحتويات
 
@@ -338,6 +338,7 @@ RONNIE_TD_KtwrStyles/
 │     ├─ notify.lua            محوّل الإشعارات
 │     └─ inventory.lua         محوّل المخزون
 ├─ server/
+│  ├─ banner.lua               شعار البدء + فحص التحديث
 │  └─ main.lua                 الفحص + state bag
 ├─ data/clip_sets.xml          41 clipset (fwClipSetManager)
 ├─ stream/                     41 قاموس حركة (ktwr_*.ycd)

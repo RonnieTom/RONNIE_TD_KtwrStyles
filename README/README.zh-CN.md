@@ -7,7 +7,7 @@
 > FiveM 武器动作风格插件 —— 基于 **Ko's Tactical Weapon Reanimations（KTWR）** 的 41 套战术持枪动作，
 > **每个玩家独立自选**，按手持武器 / 潜行 / 掩体状态自动切换。
 
-**版本** 1.3.0 · **作者** RONNIE TOM (TT) · **许可证** [CC BY-NC-SA 4.0](../LICENSE)
+**版本** 1.0.1 · **作者** RONNIE TOM (TT) · **许可证** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## 目录
 
@@ -335,6 +335,7 @@ RONNIE_TD_KtwrStyles/
 │     ├─ notify.lua            通知适配器
 │     └─ inventory.lua         背包适配器
 ├─ server/
+│  ├─ banner.lua               启动横幅 + 更新检查
 │  └─ main.lua                 校验 + state bag
 ├─ data/clip_sets.xml          41 个 clipset（fwClipSetManager）
 ├─ stream/                     41 个动画字典（ktwr_*.ycd）
