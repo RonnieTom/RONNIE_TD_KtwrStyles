@@ -116,7 +116,7 @@ local function whenLoaded(name, cb)
         return
     end
     if HasClipSetLoaded(name) then
-        if not loadedLogged[name] then
+        if Config.Debug and not loadedLogged[name] then
             loadedLogged[name] = true
             print(('^3[RONNIE_TD_KtwrStyles] ^7clipset loaded: %s'):format(name))
         end
@@ -138,7 +138,7 @@ local function whenLoaded(name, cb)
             local cbs = pending[name]
             pending[name] = nil
             if HasClipSetLoaded(name) then
-                if not loadedLogged[name] then
+                if Config.Debug and not loadedLogged[name] then
                     loadedLogged[name] = true
                     print(('^3[RONNIE_TD_KtwrStyles] ^7clipset loaded: %s'):format(name))
                 end
