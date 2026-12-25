@@ -2,8 +2,8 @@ fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
 
-author 'Ronnie TD'
-description 'RONNIE_TD_KtwrStyles · KTWR 武器动作风格（玩家自选 · ox_lib 菜单）'
+author 'RONNIE TOM (TT)'
+description 'RONNIE_TD_KtwrStyles · KTWR weapon animation styles (player-selectable, ox_lib menu)'
 version '1.3.0'
 
 dependencies { 'ox_lib' }

@@ -1,7 +1,7 @@
 --- RONNIE_TD_KtwrStyles · server/main.lua
---- 校验玩家选择并保存到 state bag：
----   ktwrStyle    = 玩家选择（分类 + 指定武器覆盖）
----   ktwrResolved = 当前状态解析出的 clipset（供其他客户端套用）
+--- Validate player selection and store it in a state bag:
+---   ktwrStyle    = player selection (categories + per-weapon overrides)
+---   ktwrResolved = clipset resolved from the current state (applied by other clients)
 
 local allowedClipsets = {}
 local allowedCategories = {}
@@ -32,7 +32,7 @@ local function cleanWeaponOverrides(weapons)
     return out
 end
 
---- 玩家保存选择（来自 client 的菜单/启动）
+--- Player saved a selection (from the client menu / startup)
 RegisterNetEvent('ktwr_style:set', function(sel)
     local src = source
     if type(sel) ~= 'table' then return end
@@ -51,7 +51,7 @@ RegisterNetEvent('ktwr_style:set', function(sel)
     end
 end)
 
---- 玩家当前状态解析出的 clipset（由玩家自己的客户端算好发上来）
+--- Clipset resolved from the player's current state (computed by that player's own client)
 RegisterNetEvent('ktwr_style:state', function(res)
     local src = source
     local clean = {}

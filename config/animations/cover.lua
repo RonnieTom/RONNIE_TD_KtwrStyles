@@ -1,11 +1,11 @@
--- 动画风格配置：手枪 · 掩体
+-- Animation style config: Pistol · Cover
 ---@type KtwrCategory
 Config.Categories[#Config.Categories + 1] = {
     key = 'cover',
-    label = '手枪 · 掩体',
+    label = 'Pistol · Cover',
     field = 'cover',
     styles = {
-        { label = 'SUL姿势', clipset = 'ktwr_cover_positionsul' },
-        { label = '太阳穴贴枪', clipset = 'ktwr_cover_templeindex' },
+        { label = 'SUL Stance', clipset = 'ktwr_cover_positionsul' },
+        { label = 'Temple Index', clipset = 'ktwr_cover_templeindex' },
     },
 }

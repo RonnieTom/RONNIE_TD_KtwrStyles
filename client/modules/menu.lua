@@ -1,6 +1,6 @@
---- 菜单适配器（多菜单库）
---- 支持：ox_lib（默认）/ qb-menu / nh-context / esx_context / esx_menu_default / custom
---- 菜单定义统一使用 ox_lib 风格：{ id, title, menu(父级 id), options = { { title, description, icon, arrow, onSelect } } }
+--- Menu adapter (multiple menu libraries)
+--- Supports: ox_lib (default) / qb-menu / nh-context / esx_context / esx_menu_default / custom
+--- Menus are defined in ox_lib style: { id, title, menu (parent id), options = { { title, description, icon, arrow, onSelect } } }
 
 Ktwr = Ktwr or {}
 Ktwr.Menu = {}
@@ -43,7 +43,7 @@ end
 
 local function showQbMenu(def)
     local items = {
-        { header = def.title or '菜单', txt = '', isMenuHeader = true },
+        { header = def.title or 'Menu', txt = '', isMenuHeader = true },
     }
 
     for _, opt in ipairs(def.options or {}) do
@@ -60,7 +60,7 @@ local function showQbMenu(def)
 
     if def.menu then
         items[#items + 1] = {
-            header = '← 返回',
+            header = '← Back',
             txt = '',
             action = function()
                 Ktwr.Menu.show(def.menu)
@@ -71,7 +71,7 @@ local function showQbMenu(def)
     exports['qb-menu']:openMenu(items)
 end
 
--- nh-context：事件模式（nh-context:sendMenu），选项通过 params.event + args 回调
+-- nh-context: event mode (nh-context:sendMenu); options call back through params.event + args
 local nhCallbacks = {}
 local nhSeq = 0
 
@@ -106,20 +106,20 @@ local function showNhContext(def)
         end
         items[#items + 1] = {
             id = id,
-            header = '← 返回',
+            header = '← Back',
             txt = '',
             params = { event = 'ktwr_style:nh_select', args = { id } },
         }
     end
 
-    items[#items + 1] = { header = def.title or '菜单', txt = '' }
+    items[#items + 1] = { header = def.title or 'Menu', txt = '' }
     TriggerEvent('nh-context:sendMenu', items)
 end
 
 local function showEsxContext(def)
     local esx = getESX()
     if not esx or not esx.OpenContext then
-        print('^1[RONNIE_TD_KtwrStyles] esx_context 不可用，回退 ox_lib')
+        print('^1[RONNIE_TD_KtwrStyles] esx_context unavailable, falling back to ox_lib')
         return showOxLib(def.id)
     end
 
@@ -130,7 +130,7 @@ local function showEsxContext(def)
         callbacks[1] = function()
             Ktwr.Menu.show(def.menu)
         end
-        elements[1] = { title = '← 返回', description = '', icon = 'fas fa-arrow-left', name = 'ktwr_back' }
+        elements[1] = { title = '← Back', description = '', icon = 'fas fa-arrow-left', name = 'ktwr_back' }
     end
 
     for _, opt in ipairs(def.options or {}) do
@@ -152,11 +152,11 @@ local function showEsxContext(def)
     end)
 end
 
--- esx_menu_default：ESX.UI.Menu.Open('default', ...)
+-- esx_menu_default: ESX.UI.Menu.Open('default', ...)
 local function showEsxMenuDefault(def)
     local esx = getESX()
     if not esx or not esx.UI or not esx.UI.Menu then
-        print('^1[RONNIE_TD_KtwrStyles] esx_menu_default 不可用，回退 ox_lib')
+        print('^1[RONNIE_TD_KtwrStyles] esx_menu_default unavailable, falling back to ox_lib')
         return showOxLib(def.id)
     end
 
@@ -175,11 +175,11 @@ local function showEsxMenuDefault(def)
     end
 
     if def.menu then
-        elements[#elements + 1] = { label = '← 返回', value = 'ktwr_back' }
+        elements[#elements + 1] = { label = '← Back', value = 'ktwr_back' }
     end
 
     esx.UI.Menu.Open('default', GetCurrentResourceName(), 'ktwr_style', {
-        title = def.title or '菜单',
+        title = def.title or 'Menu',
         align = 'top-right',
         elements = elements,
     }, function(data, menu)

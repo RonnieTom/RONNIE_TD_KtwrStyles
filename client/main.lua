@@ -1,7 +1,7 @@
 --- RONNIE_TD_KtwrStyles · client/main.lua
---- 事件驱动：没有常驻 while 循环。
---- 触发点：菜单选择 / ox_lib cache（weapon、ped、vehicle）/ 服务器 state bag（ktwrResolved）。
---- 只有“已选风格”时才启动潜行状态监听，没选时完全不跑。
+--- Event-driven: no persistent while loop.
+--- Triggers: menu selection / ox_lib cache (weapon, ped, vehicle) / server state bag (ktwrResolved).
+--- The stealth watcher starts only while a style is selected, and does not run otherwise.
 
 local KVP_KEY = 'ktwr_style_v2'
 local KVP_KEY_LEGACY = 'ktwr_style_v1'
@@ -39,7 +39,7 @@ local function buildWeaponIndex()
 end
 buildWeaponIndex()
 
---- 按 weapons 配置找武器属于手枪还是步枪；没配置时退回 GTA 武器组
+--- Resolve pistol vs rifle from weapons config; fall back to the GTA weapon group
 ---@param hash number
 ---@return string|nil 'pistol' | 'rifle' | nil
 local function getWeaponClass(hash)
@@ -66,7 +66,7 @@ local function getCategory(key)
 end
 
 local function clipsetLabel(clipset)
-    if not clipset then return '默认（原版）' end
+    if not clipset then return 'Default (vanilla)' end
     for i = 1, #Config.Categories do
         local cat = Config.Categories[i]
         for j = 1, #cat.styles do
@@ -97,19 +97,19 @@ end
 local function weaponOverrideSummary(weaponName, group)
     local ov = selection.weapons and selection.weapons[weaponName]
     if type(ov) ~= 'table' or not next(ov) then
-        return '使用默认姿势'
+        return 'Using default stance'
     end
     local parts = {}
-    if ov.move then parts[#parts + 1] = '移动:' .. clipsetLabel(ov.move) end
-    if ov.stealth then parts[#parts + 1] = '潜行:' .. clipsetLabel(ov.stealth) end
+    if ov.move then parts[#parts + 1] = 'Move: ' .. clipsetLabel(ov.move) end
+    if ov.stealth then parts[#parts + 1] = 'Stealth: ' .. clipsetLabel(ov.stealth) end
     if group == 'pistol' and ov.cover then
-        parts[#parts + 1] = '掩体:' .. clipsetLabel(ov.cover)
+        parts[#parts + 1] = 'Cover: ' .. clipsetLabel(ov.cover)
     end
-    if #parts == 0 then return '使用默认姿势' end
+    if #parts == 0 then return 'Using default stance' end
     return table.concat(parts, ' · ')
 end
 
---- 按需加载 clipset；加载线程完成后自行结束（不会常驻）
+--- Load a clipset on demand; the load thread exits when finished (not persistent)
 local function whenLoaded(name, cb)
     if not name then
         cb()
@@ -118,7 +118,7 @@ local function whenLoaded(name, cb)
     if HasClipSetLoaded(name) then
         if not loadedLogged[name] then
             loadedLogged[name] = true
-            print(('^3[RONNIE_TD_KtwrStyles] ^7clipset 已加载: %s'):format(name))
+            print(('^3[RONNIE_TD_KtwrStyles] ^7clipset loaded: %s'):format(name))
         end
         cb()
         return
@@ -140,20 +140,20 @@ local function whenLoaded(name, cb)
             if HasClipSetLoaded(name) then
                 if not loadedLogged[name] then
                     loadedLogged[name] = true
-                    print(('^3[RONNIE_TD_KtwrStyles] ^7clipset 已加载: %s'):format(name))
+                    print(('^3[RONNIE_TD_KtwrStyles] ^7clipset loaded: %s'):format(name))
                 end
                 if cbs then
                     for i = 1, #cbs do cbs[i]() end
                 end
             else
-                print(('^1[RONNIE_TD_KtwrStyles] clipset 加载失败: %s'):format(name))
+                print(('^1[RONNIE_TD_KtwrStyles] clipset failed to load: %s'):format(name))
             end
         end)
     end
     list[#list + 1] = cb
 end
 
--- ===== 选择保存 =====
+-- ===== Save selection =====
 local function saveSelection()
     SetResourceKvp(KVP_KEY, json.encode(selection))
 end
@@ -197,7 +197,7 @@ local function pushSelection()
     TriggerServerEvent('ktwr_style:set', selection)
 end
 
--- ===== 解析 + 套用 =====
+-- ===== Resolve + apply =====
 local applyResolved
 
 local function clearPed(ped)
@@ -264,7 +264,7 @@ applyResolved = function(ped, res)
             SetPedWeaponMovementClipset(ped, move)
         end
         if Config.Debug and ped == PlayerPedId() then
-            print(('^3[RONNIE_TD_KtwrStyles] ^7切换: %s -> %s'):format(tostring(st.movement or 'default'), tostring(move or 'default')))
+            print(('^3[RONNIE_TD_KtwrStyles] ^7switch: %s -> %s'):format(tostring(st.movement or 'default'), tostring(move or 'default')))
         end
         st.movement = move
     end
@@ -286,7 +286,7 @@ applyResolved = function(ped, res)
     end
 end
 
---- 根据当前状态与选择算出“该给这个 ped 用什么”（返回 nil = 清空/原版）
+--- Resolve which clipset this ped should use (nil = clear / vanilla)
 local function resolveSelection(sel, weaponHash, stealth)
     if type(sel) ~= 'table' then return nil end
     if not hasSelection(sel) then return nil end
@@ -319,7 +319,7 @@ local function resolveSelection(sel, weaponHash, stealth)
     return { move = move, cover = cover }
 end
 
---- 本地算一遍，发给服务器(state bag) → 所有客户端（含自己）按 state bag 套用
+--- Resolve locally, send to the server (state bag) → all clients (including self) apply from the state bag
 local function pushResolved()
     local ped = PlayerPedId()
     local resolved = nil
@@ -358,7 +358,7 @@ ensureStealthWatcher = function()
     end)
 end
 
--- ===== 其它玩家（state bag 变更 → 套用；不轮询）=====
+-- ===== Other players (state bag change → apply; no polling) =====
 AddStateBagChangeHandler('ktwrResolved', nil, function(bagName, _, value)
     local serverId = tonumber(bagName:match('player:(%d+)'))
     if not serverId then return end
@@ -387,13 +387,13 @@ local function applyKnownPlayers()
     end
 end
 
--- ===== 菜单 =====
+-- ===== Menu =====
 local function openCategoryStylePicker(cat, opts)
     opts = opts or {}
     local options = {
         {
-            title = '默认（恢复原版）',
-            description = opts.weaponName and '清除该武器在此分类的自定义' or '清除这个分类的自定义动画',
+            title = 'Default (restore vanilla)',
+            description = opts.weaponName and 'Clear this weapon override for this category' or 'Clear the custom animation for this category',
             onSelect = function()
                 if opts.weaponName and opts.field then
                     local weapons = selection.weapons
@@ -436,7 +436,7 @@ local function openCategoryStylePicker(cat, opts)
                     ov[opts.field] = st.clipset
                     pushSelection()
                     pushResolved()
-                    Ktwr.Notify.send({ title = '持枪姿势', description = ('%s · %s：%s'):format(opts.weaponName, cat.label, st.label), type = 'success' })
+                    Ktwr.Notify.send({ title = 'Weapon Stance', description = ('%s · %s: %s'):format(opts.weaponName, cat.label, st.label), type = 'success' })
                     if openWeaponStyleMenu then
                         openWeaponStyleMenu(opts.weaponName, opts.weaponLabel, opts.group)
                     end
@@ -444,7 +444,7 @@ local function openCategoryStylePicker(cat, opts)
                     selection[cat.key] = st.clipset
                     pushSelection()
                     pushResolved()
-                    Ktwr.Notify.send({ title = '持枪姿势', description = ('%s：%s'):format(cat.label, st.label), type = 'success' })
+                    Ktwr.Notify.send({ title = 'Weapon Stance', description = ('%s: %s'):format(cat.label, st.label), type = 'success' })
                     if registerMainMenu then registerMainMenu() end
                     if openDefaultsMenu then openDefaultsMenu() end
                 end
@@ -471,7 +471,7 @@ openDefaultsMenu = function()
         local cat = Config.Categories[i]
         options[#options + 1] = {
             title = cat.label,
-            description = ('当前：%s'):format(clipsetLabel(selection[cat.key])),
+            description = ('Current: %s'):format(clipsetLabel(selection[cat.key])),
             arrow = true,
             onSelect = function()
                 openCategoryStylePicker(cat, { backMenu = 'ktwr_style:defaults' })
@@ -481,7 +481,7 @@ openDefaultsMenu = function()
 
     Ktwr.Menu.context({
         id = 'ktwr_style:defaults',
-        title = '默认持枪姿势',
+        title = 'Default stances',
         menu = 'ktwr_style:main',
         options = options,
     })
@@ -500,8 +500,8 @@ openWeaponStyleMenu = function(weaponName, weaponLabel, group)
 
     if moveCat then
         options[#options + 1] = {
-            title = '移动姿势',
-            description = ('当前：%s'):format(ov.move and clipsetLabel(ov.move) or '跟随默认'),
+            title = 'Movement stance',
+            description = ('Current: %s'):format(ov.move and clipsetLabel(ov.move) or 'Follow default'),
             arrow = true,
             onSelect = function()
                 openCategoryStylePicker(moveCat, {
@@ -517,8 +517,8 @@ openWeaponStyleMenu = function(weaponName, weaponLabel, group)
 
     if stealthCat then
         options[#options + 1] = {
-            title = '潜行姿势',
-            description = ('当前：%s'):format(ov.stealth and clipsetLabel(ov.stealth) or '跟随默认'),
+            title = 'Stealth stance',
+            description = ('Current: %s'):format(ov.stealth and clipsetLabel(ov.stealth) or 'Follow default'),
             arrow = true,
             onSelect = function()
                 openCategoryStylePicker(stealthCat, {
@@ -536,8 +536,8 @@ openWeaponStyleMenu = function(weaponName, weaponLabel, group)
         local coverCat = getCategory('cover')
         if coverCat then
             options[#options + 1] = {
-                title = '掩体姿势',
-                description = ('当前：%s'):format(ov.cover and clipsetLabel(ov.cover) or '跟随默认'),
+                title = 'Cover stance',
+                description = ('Current: %s'):format(ov.cover and clipsetLabel(ov.cover) or 'Follow default'),
                 arrow = true,
                 onSelect = function()
                     openCategoryStylePicker(coverCat, {
@@ -553,8 +553,8 @@ openWeaponStyleMenu = function(weaponName, weaponLabel, group)
     end
 
     options[#options + 1] = {
-        title = '清除此武器自定义',
-        description = '改回跟随默认持枪姿势',
+        title = 'Clear this weapon override',
+        description = 'Follow the default stance again',
         icon = 'rotate-left',
         onSelect = function()
             if selection.weapons then
@@ -562,7 +562,7 @@ openWeaponStyleMenu = function(weaponName, weaponLabel, group)
             end
             pushSelection()
             pushResolved()
-            Ktwr.Notify.send({ title = '持枪姿势', description = ('已清除 %s 的指定姿势'):format(weaponLabel), type = 'inform' })
+            Ktwr.Notify.send({ title = 'Weapon Stance', description = ('Cleared the custom stance for %s'):format(weaponLabel), type = 'inform' })
             openWeaponListMenu()
         end,
     }
@@ -580,7 +580,7 @@ openWeaponListMenu = function()
     local fromInventory = Ktwr.Inventory.isEnabled()
     local weapons = Ktwr.Inventory.getWeapons()
 
-    -- 独立模式读不到（例如尚未持有武器）时退回列出配置里的全部武器，至少可以设置
+    -- Standalone fallback: if no weapon is held yet, list every configured weapon so it can still be set
     if not fromInventory and #weapons == 0 then
         for class, list in pairs(Config.Weapons) do
             for i = 1, #list do
@@ -616,9 +616,9 @@ openWeaponListMenu = function()
 
     if #options == 0 then
         options[1] = {
-            title = '没有可用武器',
-            description = fromInventory and '先获得手枪/步枪类武器后再指定姿势'
-                or '请检查 config/weapons/ 里的武器列表',
+            title = 'No weapons available',
+            description = fromInventory and 'Get a pistol or rifle-class weapon before setting a stance'
+                or 'Check the weapon list in config/weapons/',
             icon = 'ban',
             disabled = true,
         }
@@ -626,7 +626,7 @@ openWeaponListMenu = function()
 
     Ktwr.Menu.context({
         id = 'ktwr_style:weapons',
-        title = '指定武器持枪姿势',
+        title = 'Per-weapon stances',
         menu = 'ktwr_style:main',
         options = options,
     })
@@ -649,40 +649,40 @@ registerMainMenu = function()
 
     local main = {
         {
-            title = '默认持枪姿势',
+            title = 'Default stances',
             description = #defaultBits > 0
-                and ('已自定义：%s'):format(table.concat(defaultBits, ' / '))
-                or '未设置 · 使用游戏原版',
+                and ('Customized: %s'):format(table.concat(defaultBits, ' / '))
+                or 'Not set · using game default',
             icon = 'sliders',
             arrow = true,
             onSelect = openDefaultsMenu,
         },
         {
-            title = '指定武器持枪姿势',
+            title = 'Per-weapon stances',
             description = weaponCount > 0
-                and ('已为 %s 把武器单独指定'):format(weaponCount)
-                or (Ktwr.Inventory.isEnabled() and '读取背包内武器单独设置' or '独立模式：从武器列表单独设置'),
+                and ('Custom stances set for %s weapon(s)'):format(weaponCount)
+                or (Ktwr.Inventory.isEnabled() and 'Set stances from inventory weapons' or 'Standalone: set stances from the weapon list'),
             icon = 'gun',
             arrow = true,
             onSelect = openWeaponListMenu,
         },
         {
-            title = '全部恢复默认',
-            description = '清除默认分类与全部指定武器姿势',
+            title = 'Reset all to default',
+            description = 'Clear default categories and all per-weapon stances',
             icon = 'rotate-left',
             onSelect = function()
                 selection = { weapons = {} }
                 pushSelection()
                 pushResolved()
                 if registerMainMenu then registerMainMenu() end
-                Ktwr.Notify.send({ title = '持枪姿势', description = '已恢复全部默认', type = 'inform' })
+                Ktwr.Notify.send({ title = 'Weapon Stance', description = 'Restored all defaults', type = 'inform' })
             end,
         },
     }
 
     Ktwr.Menu.context({
         id = 'ktwr_style:main',
-        title = '持枪姿势',
+        title = 'Weapon Stance',
         menu = parentMenuId,
         options = main,
     })
@@ -695,7 +695,7 @@ local function openStyleMenu(parentId)
     Ktwr.Menu.show('ktwr_style:main')
 end
 
--- ===== 启动 =====
+-- ===== Startup =====
 CreateThread(function()
     loadSelection()
     registerMainMenu()
@@ -705,7 +705,7 @@ CreateThread(function()
     if hasSelection(selection) then ensureStealthWatcher() end
 end)
 
--- ox_lib cache：武器 / ped / 车辆 变化时触发（事件驱动，无轮询）
+-- ox_lib cache: fire on weapon / ped / vehicle change (event-driven, no polling)
 lib.onCache('weapon', function()
     pushResolved()
 end)

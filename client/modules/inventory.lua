@@ -1,9 +1,9 @@
---- 背包适配器
---- 读取玩家背包里的武器列表（用于菜单里的“指定武器姿势”）。
---- 支持：ox_inventory / qb-inventory / ps-inventory / lj-inventory / qs-inventory / codem-inventory
----       core_inventory / mf-inventory / origen_inventory / tgiann-inventory / jaksam_inventory
----       ak47_inventory / nd_inventory / one_inventory / devix-inventory / es_extended(esx)
---- 独立模式：Config.UseInventory = false（不读背包，按 GTA5 原版武器轮盘 = HasPedGotWeapon 枚举）
+--- Inventory adapter
+--- Reads the player's inventory weapon list (used by the per-weapon stance menu).
+--- Supports: ox_inventory / qb-inventory / ps-inventory / lj-inventory / qs-inventory / codem-inventory
+---           core_inventory / mf-inventory / origen_inventory / tgiann-inventory / jaksam_inventory
+---           ak47_inventory / nd_inventory / one_inventory / devix-inventory / es_extended (esx)
+--- Standalone: Config.UseInventory = false (no inventory; GTA V weapon wheel via HasPedGotWeapon)
 
 Ktwr = Ktwr or {}
 Ktwr.Inventory = {}
@@ -16,7 +16,7 @@ local function pushWeapon(out, seen, name, label)
     out[#out + 1] = { name = upper, label = label or upper }
 end
 
---- 递归扫描未知结构的背包数据，找 name 以 WEAPON_ 开头的物品
+--- Recursively scan unknown inventory data for items whose name starts with WEAPON_
 local function scan(tbl, out, seen, depth)
     if type(tbl) ~= 'table' or depth > 4 then return end
     if type(tbl.name) == 'string' and tbl.name:upper():sub(1, 7) == 'WEAPON_' then
@@ -41,7 +41,7 @@ local function scanWeapons(tbl)
     return out
 end
 
---- ox_inventory：client export GetPlayerItems()（items 定义用 Items() 取名称）
+--- ox_inventory: client export GetPlayerItems() (item defs from Items() for labels)
 local function oxWeapons()
     local ok, items = pcall(function()
         return exports.ox_inventory:GetPlayerItems()
@@ -68,7 +68,7 @@ local function oxWeapons()
     return out
 end
 
---- QBCore PlayerData.items（qb-inventory / ps-inventory / lj-inventory 等 QB 系背包）
+--- QBCore PlayerData.items (qb-inventory / ps-inventory / lj-inventory and other QB inventories)
 local function qbWeapons()
     if GetResourceState('qb-core') ~= 'started' then return nil end
 
@@ -93,7 +93,7 @@ local function qbWeapons()
     return out
 end
 
---- ESX：PlayerData.inventory（es_extended）
+--- ESX: PlayerData.inventory (es_extended)
 local function esxWeapons()
     if GetResourceState('es_extended') ~= 'started' then return nil end
 
@@ -118,7 +118,7 @@ local function esxWeapons()
     return out
 end
 
---- qs-inventory：先尝试它自己的 client export；没有就退回 QBCore PlayerData
+--- qs-inventory: try its own client export first; fall back to QBCore PlayerData
 local function qsWeapons()
     local ok, items = pcall(function()
         return exports['qs-inventory']:GetPlayerItems()
@@ -130,7 +130,7 @@ local function qsWeapons()
     return qbWeapons()
 end
 
---- 通用：对某个背包资源尝试常见 client export 名称，成功就扫描结果
+--- Generic: try common client export names on an inventory resource, then scan the result
 local EXPORT_CANDIDATES = {
     'GetPlayerItems', 'getPlayerItems', 'GetPlayerInventory', 'getPlayerInventory',
     'GetInventory', 'getInventory', 'GetInventoryItems', 'getInventoryItems',
@@ -152,7 +152,7 @@ local function tryResourceExports(resource)
     return nil
 end
 
--- codem-inventory（v1 名 codem-inventory，v2 名 codem-inventoryv2）：export 尝试后退回 QBCore
+-- codem-inventory (v1 name codem-inventory, v2 name codem-inventoryv2): try exports, then QBCore
 local function codemWeapons()
     local out = tryResourceExports('codem-inventoryv2')
     if out and #out > 0 then return out end
@@ -161,7 +161,7 @@ local function codemWeapons()
     return qbWeapons()
 end
 
--- 其它常见 custom 背包：export 尝试 → QBCore → ESX
+-- Other common custom inventories: export probe → QBCore → ESX
 local function genericWeapons(resource)
     local out = tryResourceExports(resource)
     if out and #out > 0 then return out end
@@ -170,7 +170,7 @@ local function genericWeapons(resource)
     return esxWeapons()
 end
 
---- 独立模式：GTA5 原版武器轮盘 / 当前手持武器（枚举 config/weapons 里的武器，看 ped 是否持有）
+--- Standalone: GTA V weapon wheel / currently held weapons (enumerate config/weapons and check if the ped has them)
 local function standaloneWeapons()
     local out = {}
     local ped = PlayerPedId()
@@ -209,7 +209,7 @@ local providers = {
     ['standalone'] = { detect = nil, read = standaloneWeapons },
 }
 
--- 自动检测顺序（参考 rcore / ml-bridge 等常见兼容清单）
+-- Auto-detection order (common compatibility lists such as rcore / ml-bridge)
 local AUTO_ORDER = {
     'ox_inventory', 'qs-inventory', 'qb-inventory', 'ps-inventory', 'lj-inventory',
     'codem-inventory', 'core_inventory', 'mf-inventory', 'origen_inventory', 'tgiann-inventory',
@@ -240,7 +240,7 @@ end
 
 local provider = detectProvider()
 
---- 是否使用背包（false = 独立模式 / GTA 原版武器轮盘）
+--- Whether inventory is used (false = standalone / GTA weapon wheel)
 function Ktwr.Inventory.isEnabled()
     return provider ~= 'standalone'
 end
@@ -256,7 +256,7 @@ function Ktwr.Inventory.getWeapons()
 
     local ok, list = pcall(info.read)
     if not ok or type(list) ~= 'table' then
-        print(('^1[RONNIE_TD_KtwrStyles] 背包适配器 %s 读取失败'):format(provider))
+        print(('^1[RONNIE_TD_KtwrStyles] inventory adapter %s failed to read'):format(provider))
         return {}
     end
 

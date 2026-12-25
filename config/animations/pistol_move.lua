@@ -1,21 +1,21 @@
--- 动画风格配置：手枪 · 移动
+-- Animation style config: Pistol · Movement
 ---@type KtwrCategory
 Config.Categories[#Config.Categories + 1] = {
     key = 'pistolMove',
-    label = '手枪 · 移动',
+    label = 'Pistol · Movement',
     field = 'move',
     styles = {
-        { label = 'SUL姿势', clipset = 'ktwr_p_move_positionsul' },
-        { label = '低警戒', clipset = 'ktwr_p_move_lowready' },
-        { label = '低警戒+高位奔跑', clipset = 'ktwr_p_move_lowreadyhighrun' },
-        { label = '压缩低警戒', clipset = 'ktwr_p_move_compressedlowready' },
-        { label = '压缩低警戒+单手奔跑', clipset = 'ktwr_p_move_compressedlowready1handrun' },
-        { label = '双手胸前预备', clipset = 'ktwr_p_move_chestreadywith2hand' },
-        { label = '双手胸前预备+低位奔跑', clipset = 'ktwr_p_move_chestreadywith2handlowrun' },
-        { label = '太阳穴贴枪', clipset = 'ktwr_p_move_templeindex' },
-        { label = '太阳穴贴枪+低位奔跑', clipset = 'ktwr_p_move_templeindexlowrun' },
-        { label = '太阳穴贴枪+高位奔跑', clipset = 'ktwr_p_move_templeindexhighrun' },
-        { label = '胸前预备', clipset = 'ktwr_p_move_chestready' },
-        { label = '腰际放松', clipset = 'ktwr_p_move_beltrelaxed' },
+        { label = 'SUL Stance', clipset = 'ktwr_p_move_positionsul' },
+        { label = 'Low Ready', clipset = 'ktwr_p_move_lowready' },
+        { label = 'Low Ready + High Run', clipset = 'ktwr_p_move_lowreadyhighrun' },
+        { label = 'Compressed Low Ready', clipset = 'ktwr_p_move_compressedlowready' },
+        { label = 'Compressed Low Ready + One-Hand Run', clipset = 'ktwr_p_move_compressedlowready1handrun' },
+        { label = 'Chest Ready with Two Hands', clipset = 'ktwr_p_move_chestreadywith2hand' },
+        { label = 'Chest Ready with Two Hands + Low Run', clipset = 'ktwr_p_move_chestreadywith2handlowrun' },
+        { label = 'Temple Index', clipset = 'ktwr_p_move_templeindex' },
+        { label = 'Temple Index + Low Run', clipset = 'ktwr_p_move_templeindexlowrun' },
+        { label = 'Temple Index + High Run', clipset = 'ktwr_p_move_templeindexhighrun' },
+        { label = 'Chest Ready', clipset = 'ktwr_p_move_chestready' },
+        { label = 'Belt Relaxed', clipset = 'ktwr_p_move_beltrelaxed' },
     },
 }

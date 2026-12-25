@@ -1,6 +1,6 @@
 # RONNIE_TD_KtwrStyles
 
-🌐 **Language:** **English** | [简体中文](README.zh-CN.md)
+🌐 **Language:** **English** | [简体中文](README/README.zh-CN.md) | [한국어](README/README.ko.md) | [日本語](README/README.ja.md) | [Español](README/README.es.md) | [العربية](README/README.ar.md)
 
 ![KTWR · Ko's Tactical Weapon Reanimations](docs/media/ktwr-banner.jpg)
 
@@ -8,7 +8,7 @@
 > weapon-handling animations, chosen independently by each player and applied automatically based on
 > the weapon in hand, stealth state and cover state.
 
-**Version** 1.3.0 · **Requires** ox_lib · **Optional** inventory / menu / notification libraries · **Author** Ronnie TD
+**Version** 1.3.0 · **Requires** ox_lib · **Optional** inventory / menu / notification libraries · **Author** RONNIE TOM (TT) · **License** [CC BY-NC-SA 4.0](LICENSE)
 
 ## Contents
 
@@ -20,6 +20,7 @@
 - [Event-driven design & sync](#event-driven-design--sync)
 - [Project structure](#project-structure)
 - [Troubleshooting](#troubleshooting)
+- [License](#license)
 - [Credits & notice](#credits--notice)
 
 ---
@@ -104,7 +105,7 @@ Weapon Stance
 └─ Reset all to default
 ```
 
-> The in-game labels ship in Simplified Chinese. To localize them, edit the `label` fields in
+> The in-game labels ship in English. To localize them, edit the `label` fields in
 > `config/animations/*.lua` and `config/weapons/*.lua`; menu titles and notification strings are in `client/main.lua`.
 
 **Application rules**
@@ -322,6 +323,8 @@ stealth watcher (exists only while a style is selected)
 ```
 RONNIE_TD_KtwrStyles/
 ├─ fxmanifest.lua
+├─ LICENSE                     CC BY-NC-SA 4.0
+├─ LICENSE-CUSTOM              author statement
 ├─ config/
 │  ├─ init.lua
 │  ├─ weapons/{pistol,rifle}.lua
@@ -337,21 +340,42 @@ RONNIE_TD_KtwrStyles/
 ├─ data/clip_sets.xml          41 clipsets (fwClipSetManager)
 ├─ stream/                     41 animation dictionaries (ktwr_*.ycd)
 ├─ docs/media/                 screenshots / GIFs (LCPDFR page & original KTWR pack)
-├─ README.md                   English (this file)
-└─ README.zh-CN.md             简体中文
+├─ README.md                   English (GitHub default)
+└─ README/                     translated READMEs
+   ├─ README.en.md             English
+   ├─ README.zh-CN.md          简体中文
+   ├─ README.ko.md             한국어
+   ├─ README.ja.md             日本語
+   ├─ README.es.md             Español
+   └─ README.ar.md             العربية
 ```
 
 ---
 
 ## Troubleshooting
 
-- **clipset failed to load**: check that `stream/` and `data/clip_sets.xml` are complete; look for `[RONNIE_TD_KtwrStyles] clipset 加载失败: <name>` in F8.
+- **clipset failed to load**: check that `stream/` and `data/clip_sets.xml` are complete; look for `[RONNIE_TD_KtwrStyles] clipset failed to load: <name>` in F8.
 - **`/ktwrdebug`**: prints the current selection per category, whether each clipset is loaded, and the configured per-weapon overrides.
 - **No weapons read from the inventory**: check that `Config.InventoryProvider` points at the right inventory; you can also set `Config.UseInventory = false` to use standalone mode.
 - **No menu / notifications**: check `Config.MenuProvider` / `Config.NotifyProvider`; `ox_lib` must be in your `ensure` list.
 - **Crash when switching styles**: make sure you use the `stream/` from this repository (animation hashes have been made unique) and do not mix in the original YCD files.
 - **Config changes not taking effect**: `restart RONNIE_TD_KtwrStyles`.
-- **Verbose logs**: with `Config.Debug = true`, F8 logs `clipset 已加载` and `切换: A -> B`.
+- **Verbose logs**: with `Config.Debug = true`, F8 logs `clipset loaded` and `switch: A -> B`.
+
+---
+
+## License
+
+This repository is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International** license (**CC BY-NC-SA 4.0**).
+
+- You may share and adapt the material.
+- You must give credit to **RONNIE TOM (TT)**.
+- You may not use the material for commercial purposes.
+- If you remix or adapt the material, you must distribute your contributions under the same license.
+
+See [LICENSE](LICENSE) for the official terms.
+The author's additional statement is in [LICENSE-CUSTOM](LICENSE-CUSTOM).
+Animation and image assets belong to their original authors and are not covered by this license.
 
 ---
 
@@ -360,9 +384,9 @@ RONNIE_TD_KtwrStyles/
 - **Animations**: Ko's Tactical Weapon Reanimations 1.2.0 by **Mr.KobraX** ([LCPDFR page](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)).
   This project re-packs the animation data (unique hashes + clipsets) for integration only; all animation rights belong to the original author — follow the terms of the original resource.
 - **Image assets**: gameplay screenshots / GIFs in `docs/media/` come from the [LCPDFR page](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) gallery; the style previews come from the `[Preview]` images inside the original pack. All image rights belong to the original author.
-- **Script**: Ronnie TD.
-- **Notice**: This resource is released for free and may be used on any FiveM server. Please do not resell it, or republish it without the credits.
+- **Script**: RONNIE TOM (TT).
+- **Notice**: This resource is released for free and may be used on any FiveM server. Please follow the license terms.
 
 **Changelog**: release notes are published on the [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) page.
 
-**Translations**: this README is available in [English](README.md) and [简体中文](README.zh-CN.md). To add a language, copy `README.md` to `README.<lang>.md`, translate it, and add it to the language bar at the top.
+**Translations**: [English](README.md) · [简体中文](README/README.zh-CN.md) · [한국어](README/README.ko.md) · [日本語](README/README.ja.md) · [Español](README/README.es.md) · [العربية](README/README.ar.md). All translations live in the `README/` folder. To add a language, translate this README into `README/README.<lang>.md` and add it to the language bar at the top.

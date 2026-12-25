@@ -1,13 +1,13 @@
 # RONNIE_TD_KtwrStyles
 
-🌐 **语言 / Language:** [English](README.md) | **简体中文**
+🌐 **语言 / Language:** [English](README.en.md) | **简体中文** | [한국어](README.ko.md) | [日本語](README.ja.md) | [Español](README.es.md) | [العربية](README.ar.md)
 
-![KTWR · Ko's Tactical Weapon Reanimations](docs/media/ktwr-banner.jpg)
+![KTWR · Ko's Tactical Weapon Reanimations](../docs/media/ktwr-banner.jpg)
 
 > FiveM 武器动作风格插件 —— 基于 **Ko's Tactical Weapon Reanimations（KTWR）** 的 41 套战术持枪动作，
 > **每个玩家独立自选**，按手持武器 / 潜行 / 掩体状态自动切换。
 
-**版本** 1.3.0 · **依赖** ox_lib · **可选** ox_inventory 等背包 / 多种菜单与通知库 · **作者** Ronnie TD
+**版本** 1.3.0 · **依赖** ox_lib · **可选** ox_inventory 等背包 / 多种菜单与通知库 · **作者** RONNIE TOM (TT) · **许可证** [CC BY-NC-SA 4.0](../LICENSE)
 
 ## 目录
 
@@ -19,6 +19,7 @@
 - [事件驱动与同步](#事件驱动与同步)
 - [目录结构](#目录结构)
 - [排错](#排错)
+- [许可证](#许可证)
 - [致谢与声明](#致谢与声明)
 
 ---
@@ -29,28 +30,28 @@
 
 | 步枪 · 瞄准 | 步枪 · 持枪 | 持枪跑动 |
 | :---: | :---: | :---: |
-| ![步枪瞄准预览](docs/media/ktwr-preview-rifle-aim-1.gif) | ![步枪持枪预览](docs/media/ktwr-preview-rifle-aim-2.gif) | ![持枪跑动预览](docs/media/ktwr-preview-run.gif) |
+| ![步枪瞄准预览](../docs/media/ktwr-preview-rifle-aim-1.gif) | ![步枪持枪预览](../docs/media/ktwr-preview-rifle-aim-2.gif) | ![持枪跑动预览](../docs/media/ktwr-preview-run.gif) |
 
 ### 游戏截图（LCPDFR 原帖 20 张中节选）
 
 | | | |
 | :---: | :---: | :---: |
-| ![掩体后步枪瞄准](docs/media/lcpdfr-01-rifle-cover.jpg) | ![战术步枪](docs/media/lcpdfr-02-rifle.jpg) | ![手枪持枪](docs/media/lcpdfr-03-pistol-torso.jpg) |
-| ![手枪瞄准](docs/media/lcpdfr-04-pistol-aim.jpg) | ![步枪站姿](docs/media/lcpdfr-05-rifle-stand.jpg) | ![步枪行进](docs/media/lcpdfr-06-rifle-walk.jpg) |
-| ![掩体手枪](docs/media/lcpdfr-07-pistol-cover.jpg) | ![夜战手枪](docs/media/lcpdfr-08-pistol-night.jpg) | |
+| ![掩体后步枪瞄准](../docs/media/lcpdfr-01-rifle-cover.jpg) | ![战术步枪](../docs/media/lcpdfr-02-rifle.jpg) | ![手枪持枪](../docs/media/lcpdfr-03-pistol-torso.jpg) |
+| ![手枪瞄准](../docs/media/lcpdfr-04-pistol-aim.jpg) | ![步枪站姿](../docs/media/lcpdfr-05-rifle-stand.jpg) | ![步枪行进](../docs/media/lcpdfr-06-rifle-walk.jpg) |
+| ![掩体手枪](../docs/media/lcpdfr-07-pistol-cover.jpg) | ![夜战手枪](../docs/media/lcpdfr-08-pistol-night.jpg) | |
 
 <details>
 <summary><b>风格预览（11 张，来自原版包 [Preview] 图）</b></summary>
 
 | | | |
 | :---: | :---: | :---: |
-| ![手枪·移动 Position SUL](docs/media/styles/pistol-move-sul.jpg) | ![手枪·移动 Low Ready](docs/media/styles/pistol-move-low-ready.jpg) | ![手枪·移动 Temple Index](docs/media/styles/pistol-move-temple-index.jpg) |
+| ![手枪·移动 Position SUL](../docs/media/styles/pistol-move-sul.jpg) | ![手枪·移动 Low Ready](../docs/media/styles/pistol-move-low-ready.jpg) | ![手枪·移动 Temple Index](../docs/media/styles/pistol-move-temple-index.jpg) |
 | 手枪 · 移动 — Position SUL | 手枪 · 移动 — Low Ready | 手枪 · 移动 — Temple Index |
-| ![手枪·移动 Chest Ready](docs/media/styles/pistol-move-chest-ready.jpg) | ![手枪·掩体 Position SUL](docs/media/styles/pistol-cover-sul.jpg) | ![手枪·潜行 Compressed Ready](docs/media/styles/pistol-stealth-compressed-ready.jpg) |
+| ![手枪·移动 Chest Ready](../docs/media/styles/pistol-move-chest-ready.jpg) | ![手枪·掩体 Position SUL](../docs/media/styles/pistol-cover-sul.jpg) | ![手枪·潜行 Compressed Ready](../docs/media/styles/pistol-stealth-compressed-ready.jpg) |
 | 手枪 · 移动 — Chest Ready | 手枪 · 掩体 — Position SUL | 手枪 · 潜行 — Compressed Ready |
-| ![步枪·移动 Position SUL](docs/media/styles/rifle-move-sul.jpg) | ![步枪·移动 Low Ready](docs/media/styles/rifle-move-low-ready.jpg) | ![步枪·移动 High Port](docs/media/styles/rifle-move-high-port.jpg) |
+| ![步枪·移动 Position SUL](../docs/media/styles/rifle-move-sul.jpg) | ![步枪·移动 Low Ready](../docs/media/styles/rifle-move-low-ready.jpg) | ![步枪·移动 High Port](../docs/media/styles/rifle-move-high-port.jpg) |
 | 步枪 · 移动 — Position SUL | 步枪 · 移动 — Low Ready | 步枪 · 移动 — High Port |
-| ![步枪·移动 Relaxed Cradle](docs/media/styles/rifle-move-relaxed-cradle.jpg) | ![步枪·潜行 High Ready](docs/media/styles/rifle-stealth-high-ready.jpg) | |
+| ![步枪·移动 Relaxed Cradle](../docs/media/styles/rifle-move-relaxed-cradle.jpg) | ![步枪·潜行 High Ready](../docs/media/styles/rifle-stealth-high-ready.jpg) | |
 | 步枪 · 移动 — Relaxed Cradle | 步枪 · 潜行 — High Ready | |
 
 </details>
@@ -103,6 +104,8 @@ exports.RONNIE_TD_KtwrStyles:openStyleMenu('ox_inventory_settings')
 └─ 全部恢复默认
 ```
 
+> 游戏内标签默认是英文。如需本地化，改 `config/animations/*.lua` 和 `config/weapons/*.lua` 里的 `label`；菜单标题和通知文字在 `client/main.lua`。
+
 **套用规则**
 
 | 情况 | 使用 |
@@ -150,7 +153,7 @@ config/
 
 ### `config/weapons/`
 
-`pistol.lua` / `rifle.lua`，每项 `{ name = 'WEAPON_xxx', label = '中文名' }`。
+`pistol.lua` / `rifle.lua`，每项 `{ name = 'WEAPON_xxx', label = 'Display name' }`。
 
 - 在哪个文件里 → 就用手枪还是步枪的姿势；
 - 不在这两个文件里的武器 → 运行时按 GTA 武器组兜底判断；
@@ -159,8 +162,8 @@ config/
 ```lua
 -- config/weapons/pistol.lua
 Config.Weapons['pistol'] = {
-    { name = 'WEAPON_PISTOL', label = '手枪' },
-    { name = 'WEAPON_COMBATPISTOL', label = '战斗手枪' },
+    { name = 'WEAPON_PISTOL', label = 'Pistol' },
+    { name = 'WEAPON_COMBATPISTOL', label = 'Combat Pistol' },
 }
 ```
 
@@ -171,10 +174,10 @@ Config.Weapons['pistol'] = {
 ```lua
 Config.Categories[#Config.Categories + 1] = {
     key = 'pistolMove',           -- 分类 key
-    label = '手枪 · 移动',          -- 菜单显示
+    label = 'Pistol · Movement',  -- 菜单显示
     field = 'move',               -- move / stealth / cover（用于“指定武器”）
     styles = {
-        { label = 'SUL姿势', clipset = 'ktwr_p_move_positionsul' },
+        { label = 'SUL Stance', clipset = 'ktwr_p_move_positionsul' },
         -- ...
     },
 }
@@ -240,7 +243,7 @@ Config.Categories[#Config.Categories + 1] = {
 function Config.CustomMenu(def, show)
     -- def = {
     --     id = 'ktwr_style:main',
-    --     title = '持枪姿势',
+    --     title = 'Weapon Stance',
     --     menu = nil,              -- 父菜单 id（返回键用）
     --     options = {
     --         { title = '…', description = '…', icon = '…', arrow = true, onSelect = function() end },
@@ -319,6 +322,8 @@ lib.onCache('weapon' | 'ped' | 'vehicle')
 ```
 RONNIE_TD_KtwrStyles/
 ├─ fxmanifest.lua
+├─ LICENSE                     CC BY-NC-SA 4.0
+├─ LICENSE-CUSTOM              作者补充声明
 ├─ config/
 │  ├─ init.lua
 │  ├─ weapons/{pistol,rifle}.lua
@@ -334,21 +339,42 @@ RONNIE_TD_KtwrStyles/
 ├─ data/clip_sets.xml          41 个 clipset（fwClipSetManager）
 ├─ stream/                     41 个动画字典（ktwr_*.ycd）
 ├─ docs/media/                 截图 / GIF 素材（来自 LCPDFR 原帖与 KTWR 原包）
-├─ README.md                   English
-└─ README.zh-CN.md             简体中文（本文件）
+├─ README.md                   英文（GitHub 默认）
+└─ README/                     各语言 README
+   ├─ README.en.md             英文
+   ├─ README.zh-CN.md          简体中文（本文件）
+   ├─ README.ko.md             한국어
+   ├─ README.ja.md             日本語
+   ├─ README.es.md             Español
+   └─ README.ar.md             العربية
 ```
 
 ---
 
 ## 排错
 
-- **clipset 加载失败**：检查 `stream/` 与 `data/clip_sets.xml` 是否完整；F8 里看 `[RONNIE_TD_KtwrStyles] clipset 加载失败: <name>`。
+- **clipset 加载失败**：检查 `stream/` 与 `data/clip_sets.xml` 是否完整；F8 里看 `[RONNIE_TD_KtwrStyles] clipset failed to load: <name>`。
 - **`/ktwrdebug`**：打印各分类当前选择、是否 loaded、已设置的武器覆盖。
 - **读不到背包武器**：看 `Config.InventoryProvider` 是否指向正确的背包；也可设 `Config.UseInventory = false` 用独立模式。
 - **没有菜单/通知**：确认 `Config.MenuProvider` / `Config.NotifyProvider`；`ox_lib` 必须在 `ensure` 列表里。
 - **换风格时崩溃**：确认用的是本仓库的 `stream/`（已做动画哈希唯一化），不要混用原版未改哈希的 YCD。
 - **修改配置后不生效**：`restart RONNIE_TD_KtwrStyles`。
-- **调日志**：`Config.Debug = true` 后 F8 会打印 `clipset 已加载` / `切换: A -> B`。
+- **调日志**：`Config.Debug = true` 后 F8 会打印 `clipset loaded` / `switch: A -> B`。
+
+---
+
+## 许可证
+
+本仓库使用公开许可证 **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International**（**CC BY-NC-SA 4.0**）。
+
+- 可以分享和修改。
+- 必须署名 **RONNIE TOM (TT)**。
+- 不可以商业使用。
+- 如果修改后再发布，必须继续使用同一许可证。
+
+官方条款见 [LICENSE](../LICENSE)。
+作者的补充声明见 [LICENSE-CUSTOM](../LICENSE-CUSTOM)。
+动画和图片素材归原作者所有，不在本许可覆盖范围内。
 
 ---
 
@@ -358,9 +384,9 @@ RONNIE_TD_KtwrStyles/
   本项目对动画数据做了哈希唯一化与 clipset 重打包，仅作整合；动画版权归原作者所有，请遵守原资源使用条款。
 - **图片素材**：`docs/media/` 下的游戏截图 / GIF 来自 [LCPDFR 原帖](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) 的截图库；
   风格预览来自原版包内 `[Preview]` 图。图片版权归原作者所有。
-- **脚本**：Ronnie TD。
-- **声明**：本资源免费发布，可自由用于 FiveM 服务器；请勿倒卖，或去除致谢后二次发布。
+- **脚本**：RONNIE TOM (TT)。
+- **声明**：本资源免费发布，可自由用于 FiveM 服务器；请遵守许可证条款。
 
 **更新日志**：发布说明见 [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) 页面。
 
-**其它语言**：本 README 提供 [English](README.md) 与 [简体中文](README.zh-CN.md)。新增语言可复制 `README.md` 为 `README.<lang>.md` 翻译，并在顶部语言栏加上链接。
+**其它语言**：[English](README.en.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Español](README.es.md) · [العربية](README.ar.md)。所有语言版本都在 `README/` 文件夹；新增语言请翻译为 `README.<lang>.md` 放进该文件夹，并在顶部语言栏加上链接。

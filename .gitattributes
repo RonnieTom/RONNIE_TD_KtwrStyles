@@ -1,7 +1,7 @@
-# 统一使用 LF 换行
+# Use LF line endings
 * text=auto eol=lf
 
-# 二进制素材
+# Binary assets
 *.png binary
 *.jpg binary
 *.jpeg binary

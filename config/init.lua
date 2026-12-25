@@ -1,42 +1,42 @@
---- RONNIE_TD_KtwrStyles 主配置
---- 其它配置文件在 config/weapons/ 与 config/animations/ 目录中，按 fxmanifest 的顺序加载
+--- RONNIE_TD_KtwrStyles main config
+--- Other config files live in config/weapons/ and config/animations/, loaded in fxmanifest order
 
 Config = Config or {}
 
---- 核心配置：true = 启用“默认持枪姿势”（按分类选择）
----           false = 默认分类不生效，只使用“指定武器姿势”
+--- Core config: true = enable default stances (chosen per category)
+---              false = default categories are ignored; only per-weapon stances apply
 Config.UseCore = true
 
---- 背包配置：true = 读取玩家背包（用于“指定武器姿势”的武器列表）
----           false = 独立模式：不读背包，使用 GTA5 原版武器轮盘（当前手持武器来识别）
+--- Inventory config: true = read the player's inventory (used for the per-weapon stance list)
+---                   false = standalone mode: do not read inventory; use the GTA V weapon wheel
 Config.UseInventory = true
 
---- 背包适配器：
+--- Inventory adapter:
 --- 'auto' | 'ox_inventory' | 'qb-inventory' | 'ps-inventory' | 'lj-inventory' | 'qs-inventory'
 ---        | 'codem-inventory' | 'core_inventory' | 'mf-inventory' | 'origen_inventory'
 ---        | 'tgiann-inventory' | 'jaksam_inventory' | 'ak47_inventory' | 'nd_inventory'
 ---        | 'one_inventory' | 'devix-inventory' | 'esx' | 'standalone'
 Config.InventoryProvider = 'auto'
 
---- 菜单适配器：
+--- Menu adapter:
 --- 'auto' | 'ox_lib' | 'qb-menu' | 'nh-context' | 'esx_context' | 'esx_menu_default' | 'custom'
 Config.MenuProvider = 'auto'
 
---- 通知适配器：
+--- Notification adapter:
 --- 'auto' | 'ox_lib' | 'okokNotify' | 'vms_notify' | 'esx_notify' | 'mythic_notify'
 ---        | 'brutal_notify' | 'wasabi_notify' | 'pNotify' | 't-notify' | 'qb' | 'esx' | 'none'
 Config.NotifyProvider = 'auto'
 
---- 本地状态检测间隔（毫秒）。只在玩家已选择风格时才会检测潜行状态
+--- Local state check interval (ms). Stealth is only checked while a style is selected
 Config.UpdateInterval = 500
 
---- 空手潜行时使用的 clipset
+--- clipset used for unarmed stealth
 Config.UnarmedStealth = 'ktwr_stealth_unarmed'
 
---- 调试日志（F8 控制台）
+--- Debug logs (F8 console)
 Config.Debug = false
 
---- 以下由 config/weapons/*.lua 与 config/animations/*.lua 填充，不要改
+--- Filled by config/weapons/*.lua and config/animations/*.lua. Do not edit.
 ---@type table<string, table>
 Config.Weapons = Config.Weapons or {}
 
