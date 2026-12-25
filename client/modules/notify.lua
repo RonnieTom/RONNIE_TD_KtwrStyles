@@ -85,8 +85,25 @@ local senders = {
 
 local fallback = senders['ox_lib']
 
+-- 'auto' 的检测顺序（都没启动时用 ox_lib）
+local AUTO_ORDER = {
+    { 'okoknotify', 'okokNotify' },
+    { 'vms_notify', 'vms_notify' },
+    { 'esx_notify', 'esx_notify' },
+    { 'mythic_notify', 'mythic_notify' },
+    { 'brutal_notify', 'brutal_notify' },
+    { 'wasabi_notify', 'wasabi_notify' },
+    { 'pnotify', 'pNotify' },
+    { 't-notify', 't-notify' },
+}
+
 local function detectProvider()
     if provider ~= 'auto' then return provider end
+    for _, item in ipairs(AUTO_ORDER) do
+        if GetResourceState(item[2]) == 'started' then
+            return item[1]
+        end
+    end
     return 'ox_lib'
 end
 

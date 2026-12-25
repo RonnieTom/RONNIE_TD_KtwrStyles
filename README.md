@@ -17,7 +17,7 @@
 - [事件驱动与同步](#事件驱动与同步)
 - [目录结构](#目录结构)
 - [排错](#排错)
-- [致谢与素材来源](#致谢与素材来源)
+- [致谢与声明](#致谢与声明)
 - [更新日志](#更新日志)
 
 ---
@@ -66,9 +66,17 @@ ensure ox_lib
 ensure RONNIE_TD_KtwrStyles
 ```
 
-- **ox_lib** 是必须依赖（菜单、缓存、通知）。
-- **背包**为可选依赖：装了 ox_inventory（或支持的其他背包）才能读背包里的武器；不装也能用「独立模式」。
-- 从旧名 `ktwr_styles` 迁移：`server.cfg`、`GetResourceState`、`exports` 等引用都要改成 `RONNIE_TD_KtwrStyles`。
+**环境要求**
+
+| 项目 | 要求 |
+| --- | --- |
+| 游戏 | GTA V（FiveM） |
+| 服务端 | FXServer，`lua54 'yes'` |
+| 必需依赖 | [`ox_lib`](https://github.com/overextended/ox_lib)（`lib.onCache` / `lib.notify`） |
+| 可选依赖 | 背包（`ox_inventory` 等）、菜单库、通知库，见[适配器](#适配器) |
+
+- 装了 `ox_inventory`（或其它支持的背包）才能读背包里的武器；不装也能用「独立模式」（GTA 原版武器轮盘）。
+- 与其它会修改武器移动 clipset 的资源（其它武器动作插件）会互相覆盖，请只保留一个。
 
 ---
 
@@ -224,6 +232,22 @@ Config.Categories[#Config.Categories + 1] = {
 | `custom` | 在 `config/init.lua` 里写 `function Config.CustomMenu(def, show)`，自己接菜单库 |
 
 菜单定义统一用 ox_lib context 的数据结构（`id / title / menu / options`），由适配器翻译成对应菜单库的格式。
+接入其它菜单库时，在 `config/init.lua` 里实现 `Config.CustomMenu`：
+
+```lua
+-- Config.MenuProvider = 'custom'
+function Config.CustomMenu(def, show)
+    -- def = {
+    --     id = 'ktwr_style:main',
+    --     title = '持枪姿势',
+    --     menu = nil,              -- 父菜单 id（返回键用）
+    --     options = {
+    --         { title = '…', description = '…', icon = '…', arrow = true, onSelect = function() end },
+    --     },
+    -- }
+    MyMenu.open(def, function(id) show(id) end)
+end
+```
 
 ### 通知
 
@@ -244,10 +268,9 @@ Config.Categories[#Config.Categories + 1] = {
 | `esx` | `TriggerEvent('esx:showNotification', message)` |
 | `none` | 不提示 |
 
-> 通知失败会自动退回 `lib.notify`。
->
-> **提示**：`vms_notify`（VMS）和 `okokNotify`（OKOK）是**通知库**，不是菜单库，所以归在通知适配。
-> 菜单请用 ox_lib / qb-menu / nh-context / esx_context / esx_menu_default / custom。
+> 通知调用失败会自动退回 `lib.notify`。
+> `'auto'` 会依次检测 `okokNotify` → `vms_notify` → `esx_notify` → `mythic_notify` → `brutal_notify` →
+> `wasabi_notify` → `pNotify` → `t-notify`，都没启动时使用 `ox_lib`。
 
 ---
 
@@ -327,13 +350,14 @@ RONNIE_TD_KtwrStyles/
 
 ---
 
-## 致谢与素材来源
+## 致谢与声明
 
 - **动画**：Ko's Tactical Weapon Reanimations 1.2.0 —— 作者 **Mr.KobraX**（[LCPDFR 原帖](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)）。
   本项目对动画数据做了哈希唯一化与 clipset 重打包，仅作整合；动画版权归原作者所有，请遵守原资源使用条款。
-- **README 图片**：`docs/media/` 下的游戏截图 / GIF 来自 [LCPDFR 原帖](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) 的截图库；
+- **图片素材**：`docs/media/` 下的游戏截图 / GIF 来自 [LCPDFR 原帖](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) 的截图库；
   风格预览来自原版包内 `[Preview]` 图。图片版权归原作者所有。
 - **脚本**：Ronnie TD。
+- **声明**：本资源免费发布，可自由用于 FiveM 服务器；请勿倒卖，或去除致谢后二次发布。
 
 ---
 
