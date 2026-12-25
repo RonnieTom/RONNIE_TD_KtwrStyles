@@ -388,6 +388,7 @@ RONNIE_TD_KtwrStyles/
   이 리소스의 애니메이션은 **RONNIE TOM (TT)** 가 다시 묶고 다시 분류한 것입니다. 원본 KTWR 팩과 같지 않습니다. 애니메이션 권리는 모두 원작자에게 있습니다. 원본 리소스 이용 조건을 지켜 주세요.
 - **이미지 소재**: `docs/media/` 의 게임 스크린샷 / GIF 는 [LCPDFR 페이지](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) 갤러리에서, 스타일 미리보기는 원본 팩의 `[Preview]` 이미지에서 가져왔습니다. 이미지 권리는 모두 원작자에게 있습니다.
 - **스크립트**: RONNIE TOM (TT).
+- **감사**: **Echo911LA - CN** 서버 테스트.
 - **안내**: 이 리소스는 무료로 배포되며, 어떤 FiveM 서버에서든 사용할 수 있습니다. 라이선스 조건을 지켜 주세요. 수정본도 원래 이름 `RONNIE_TD_KtwrStyles` 를 유지해야 하며, 이름을 바꾸면 안 됩니다.
 
 **변경 기록**: 릴리스 노트는 [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) 페이지에 있습니다.

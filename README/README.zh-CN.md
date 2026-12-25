@@ -387,6 +387,7 @@ RONNIE_TD_KtwrStyles/
 - **图片素材**：`docs/media/` 下的游戏截图 / GIF 来自 [LCPDFR 原帖](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) 的截图库；
   风格预览来自原版包内 `[Preview]` 图。图片版权归原作者所有。
 - **脚本**：RONNIE TOM (TT)。
+- **感谢**：**Echo911LA - CN** 服务器的测试。
 - **声明**：本资源免费发布，可自由用于 FiveM 服务器；请遵守许可证条款。修改后的版本必须保留原来的名字 `RONNIE_TD_KtwrStyles`，不可以改名。
 
 **更新日志**：发布说明见 [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) 页面。

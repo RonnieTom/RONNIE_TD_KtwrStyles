@@ -386,6 +386,7 @@ RONNIE_TD_KtwrStyles/
 - **アニメーション**：Ko's Tactical Weapon Reanimations 1.2.0（作者：**Mr.KobraX**、[LCPDFR ページ](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)）。このリソースのアニメーションは **RONNIE TOM (TT)** が再パッケージし、再分類したものです。オリジナルの KTWR パックとは同じではありません。アニメーションの権利はすべて原作者に帰属します。元リソースの利用規約に従ってください。
 - **画像素材**：`docs/media/` のゲームプレイスクリーンショット / GIF は [LCPDFR ページ](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) のギャラリーから、スタイルプレビューはオリジナルパック内の `[Preview]` 画像から引用しています。画像の権利はすべて原作者に帰属します。
 - **スクリプト**：RONNIE TOM (TT)。
+- **感謝**：**Echo911LA - CN** サーバーでのテスト。
 - **注意事項**：本リソースは無料で公開されており、どの FiveM サーバーでも使用できます。ライセンス条件に従ってください。改変版でも元の名前 `RONNIE_TD_KtwrStyles` を維持し、名前を変更しないでください。
 
 **変更履歴**：リリースノートは [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) ページで公開されています。
