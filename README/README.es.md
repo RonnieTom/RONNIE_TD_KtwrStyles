@@ -20,6 +20,7 @@
 - [Diseño basado en eventos y sincronización](#diseño-basado-en-eventos-y-sincronización)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Solución de problemas](#solución-de-problemas)
+- [Soporte](#soporte)
 - [Licencia](#licencia)
 - [Créditos y aviso](#créditos-y-aviso)
 
@@ -362,6 +363,12 @@ RONNIE_TD_KtwrStyles/
 - **Cierre inesperado al cambiar de estilo**: asegúrate de usar el `stream/` de este repositorio (los hashes de animación se han hecho únicos) y no mezcles los archivos YCD originales.
 - **Los cambios de configuración no surten efecto**: `restart RONNIE_TD_KtwrStyles`.
 - **Registros detallados**: con `Config.Debug = true`, F8 muestra `clipset loaded` y `switch: A -> B`.
+
+---
+
+## Soporte
+
+Si tienes algún problema, abre un issue en [GitHub](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/issues). Responderé lo antes posible.
 
 ---
 

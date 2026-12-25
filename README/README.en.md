@@ -20,6 +20,7 @@
 - [Event-driven design & sync](#event-driven-design--sync)
 - [Project structure](#project-structure)
 - [Troubleshooting](#troubleshooting)
+- [Support](#support)
 - [License](#license)
 - [Credits & notice](#credits--notice)
 
@@ -362,6 +363,12 @@ RONNIE_TD_KtwrStyles/
 - **Crash when switching styles**: make sure you use the `stream/` from this repository (animation hashes have been made unique) and do not mix in the original YCD files.
 - **Config changes not taking effect**: `restart RONNIE_TD_KtwrStyles`.
 - **Verbose logs**: with `Config.Debug = true`, F8 logs `clipset loaded` and `switch: A -> B`.
+
+---
+
+## Support
+
+If you have any problems, please open an issue on [GitHub](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/issues). I will reply as quickly as I can.
 
 ---
 

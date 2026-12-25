@@ -20,6 +20,7 @@
 - [이벤트 기반 설계와 동기화](#이벤트-기반-설계와-동기화)
 - [프로젝트 구조](#프로젝트-구조)
 - [문제 해결](#문제-해결)
+- [지원](#지원)
 - [라이선스](#라이선스)
 - [크레딧 및 안내](#크레딧-및-안내)
 
@@ -363,6 +364,12 @@ RONNIE_TD_KtwrStyles/
 - **스타일을 바꿀 때 충돌**: 이 저장소의 `stream/` (애니메이션 해시를 고유하게 바꿈) 을 쓰는지 확인하고, 원본 YCD 파일과 섞지 마세요.
 - **설정을 바꿔도 반영되지 않음**: `restart RONNIE_TD_KtwrStyles`.
 - **자세한 로그**: `Config.Debug = true` 이면 F8에 `clipset loaded` 와 `switch: A -> B` 가 출력됩니다.
+
+---
+
+## 지원
+
+문제가 있으면 [GitHub](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/issues) 에 이슈를 남겨 주세요. 최대한 빨리 답하겠습니다.
 
 ---
 

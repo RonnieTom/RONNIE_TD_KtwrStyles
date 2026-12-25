@@ -19,6 +19,7 @@
 - [事件驱动与同步](#事件驱动与同步)
 - [目录结构](#目录结构)
 - [排错](#排错)
+- [支持](#支持)
 - [许可证](#许可证)
 - [致谢与声明](#致谢与声明)
 
@@ -361,6 +362,12 @@ RONNIE_TD_KtwrStyles/
 - **换风格时崩溃**：确认用的是本仓库的 `stream/`（已做动画哈希唯一化），不要混用原版未改哈希的 YCD。
 - **修改配置后不生效**：`restart RONNIE_TD_KtwrStyles`。
 - **调日志**：`Config.Debug = true` 后 F8 会打印 `clipset loaded` / `switch: A -> B`。
+
+---
+
+## 支持
+
+如果有任何问题，请在 [GitHub](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/issues) 提交问题，我会尽快回复。
 
 ---
 
