@@ -1,6 +1,8 @@
---- RONNIE_TD_KtwrStyles · server/banner.lua
---- Startup banner and update check.
---- The console must not print the GitHub username or repository link.
+--[[
+  RONNIE_TD_KtwrStyles
+  Startup banner and update check.
+  The console must not print the GitHub username or repository link.
+]]
 
 local RES = GetCurrentResourceName()
 local VERSION = GetResourceMetadata(RES, 'version', 0) or '1.0.1'
@@ -70,13 +72,13 @@ local function parseReleaseJson(raw)
     end
     return {
         tag_name = raw:match('"tag_name"%s*:%s*"(v?[%d%.]+)"'),
-        body = unescapeJsonString(raw:match('"body"%s*:%s*"(.-[^\\])"') or raw:match('"body"%s*:%s*"(.-)"')),
+        body = raw:match('"body"%s*:%s*"(.-[^\\])"') or raw:match('"body"%s*:%s*"(.-)"'),
     }
 end
 
 local function versionLine(outdated)
     if outdated then
-        return ('^2        Author : RONNIE TOM (TT)      |  Version : ^1%s (outdated — please update)^7'):format(VERSION)
+        return ('^2        Author : RONNIE TOM (TT)      |  Version : ^1%s (outdated - please update)^7'):format(VERSION)
     end
     return ('^2        Author : RONNIE TOM (TT)      |  Version : %s^7'):format(VERSION)
 end
@@ -84,11 +86,20 @@ end
 local function printBanner(outdated)
     line('^5--------------------------------------------------------------------^7')
     line('^5--------------------------------------------------------------------^7')
-    line('^3        RONNIE_TD_KtwrStyles^7')
-    line('^3        KTWR weapon animation styles^7')
+    line([[^3$$$$$$$\   $$$$$$\  $$\   $$\ $$\   $$\ $$$$$$\ $$$$$$$$\     $$$$$$$$\ ^7]])
+    line([[^3$$  __$$\ $$  __$$\ $$$\  $$ |$$$\  $$ |\_$$  _|$$  _____|    \__$$  __|^7]])
+    line([[^3$$ |  $$ |$$ /  $$ |$$$$\ $$ |$$$$\ $$ |  $$ |  $$ |             $$ |   ^7]])
+    line([[^3$$$$$$$  |$$ |  $$ |$$ $$\$$ |$$ $$\$$ |  $$ |  $$$$$\           $$ |   ^7]])
+    line([[^3$$  __$$< $$ |  $$ |$$ \$$$$ |$$ \$$$$ |  $$ |  $$  __|          $$ |   ^7]])
+    line([[^3$$ |  $$ |$$ |  $$ |$$ |\$$$ |$$ |\$$$ |  $$ |  $$ |             $$ |   ^7]])
+    line([[^3$$ |  $$ | $$$$$$  |$$ | \$$ |$$ | \$$ |$$$$$$\ $$$$$$$$\        $$ |   ^7]])
+    line([[^3\__|  \__| \______/ \__|  \__|\__|  \__|\______|\________|$$$$$$\\__|   ^7]])
+    line([[^3                                                          \______|      ^7]])
     line('')
+    line('^2        QQ : 3547376520              |  Copyright : RONNIE TOM (TT)^7')
+    line('^2        Script : RONNIE_TD_KtwrStyles |  Animations : 41 KTWR styles^7')
     line(versionLine(outdated))
-    line('^2        License : CC BY-NC-SA 4.0 — see LICENSE^7')
+    line('^2        License : CC BY-NC-SA 4.0 - see LICENSE^7')
     line('^5--------------------------------------------------------------------^7')
     line('^5--------------------------------------------------------------------^7')
 end
@@ -114,7 +125,7 @@ end
 
 local function printUpdateDetails(remote, notes)
     local lines = {
-        ('New version found : %s → %s'):format(VERSION, remote),
+        ('New version found : %s -> %s'):format(VERSION, remote),
         'Update notes :',
     }
     local bodyRows = noteLines(notes)
@@ -125,7 +136,7 @@ local function printUpdateDetails(remote, notes)
             lines[#lines + 1] = ('  %s'):format(bodyRows[i])
         end
     end
-    lines[#lines + 1] = 'Please get the update from the author or your download channel.'
+    lines[#lines + 1] = 'Please contact the author or get the update from your download channel.'
     printUpdateBlock(lines)
 end
 
@@ -164,6 +175,9 @@ local function checkUpdate()
         local data = parseReleaseJson(body)
         local remote = data and data.tag_name
         local notes = data and data.body
+        if type(notes) == 'string' then
+            notes = unescapeJsonString(notes)
+        end
         finish(remote, notes)
     end)
 end
