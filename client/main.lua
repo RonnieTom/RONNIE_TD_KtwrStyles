@@ -577,12 +577,11 @@ openWeaponStyleMenu = function(weaponName, weaponLabel, group)
 end
 
 openWeaponListMenu = function()
-    local weapons = {}
     local fromInventory = Ktwr.Inventory.isEnabled()
+    local weapons = Ktwr.Inventory.getWeapons()
 
-    if fromInventory then
-        weapons = Ktwr.Inventory.getWeapons()
-    else
+    -- 独立模式读不到（例如尚未持有武器）时退回列出配置里的全部武器，至少可以设置
+    if not fromInventory and #weapons == 0 then
         for class, list in pairs(Config.Weapons) do
             for i = 1, #list do
                 local w = list[i]

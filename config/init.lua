@@ -12,16 +12,19 @@ Config.UseCore = true
 Config.UseInventory = true
 
 --- 背包适配器：
---- 'auto' | 'ox_inventory' | 'qb-inventory' | 'ps-inventory' | 'lj-inventory'
----        | 'qs-inventory' | 'codem-inventory' | 'standalone'
+--- 'auto' | 'ox_inventory' | 'qb-inventory' | 'ps-inventory' | 'lj-inventory' | 'qs-inventory'
+---        | 'codem-inventory' | 'core_inventory' | 'mf-inventory' | 'origen_inventory'
+---        | 'tgiann-inventory' | 'jaksam_inventory' | 'ak47_inventory' | 'nd_inventory'
+---        | 'one_inventory' | 'devix-inventory' | 'esx' | 'standalone'
 Config.InventoryProvider = 'auto'
 
 --- 菜单适配器：
---- 'auto' | 'ox_lib' | 'qb-menu' | 'esx_context' | 'custom'
+--- 'auto' | 'ox_lib' | 'qb-menu' | 'nh-context' | 'esx_context' | 'esx_menu_default' | 'custom'
 Config.MenuProvider = 'auto'
 
 --- 通知适配器：
---- 'auto' | 'ox_lib' | 'okokNotify' | 'vms_notify' | 'qb' | 'esx' | 'none'
+--- 'auto' | 'ox_lib' | 'okokNotify' | 'vms_notify' | 'esx_notify' | 'mythic_notify'
+---        | 'brutal_notify' | 'wasabi_notify' | 'pNotify' | 't-notify' | 'qb' | 'esx' | 'none'
 Config.NotifyProvider = 'auto'
 
 --- 本地状态检测间隔（毫秒）。只在玩家已选择风格时才会检测潜行状态

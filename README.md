@@ -3,7 +3,7 @@
 FiveM 武器动作风格插件：基于 **Ko's Tactical Weapon Reanimations（KTWR）** 的 41 套持枪风格，
 **每个玩家独立自选**、按玩家状态自动切换。依赖 [ox_lib](https://github.com/overextended/ox_lib)。
 
-> 作者：Ronnie TD　·　版本：1.2.0　·　语言：Lua (CfxLua)
+> 作者：Ronnie TD　·　版本：1.3.0　·　语言：Lua (CfxLua)
 
 ---
 
@@ -14,7 +14,7 @@ FiveM 武器动作风格插件：基于 **Ko's Tactical Weapon Reanimations（KT
 - **指定武器姿势**：给某一把武器单独指定移动 / 潜行 / 掩体姿势（优先级高于默认分类）。
 - **背包 / 独立模式**：
   - `Config.UseInventory = true` → 读取玩家背包里的武器列表（多种常见背包自动识别）；
-  - `Config.UseInventory = false` → 独立模式：不读背包，按 GTA5 原版武器轮盘（当前手持武器）识别，菜单用 `config/weapons/` 的武器列表。
+  - `Config.UseInventory = false` → 独立模式：不读背包，按 GTA5 原版武器轮盘识别（`HasPedGotWeapon` 枚举玩家持有的武器，`GetSelectedPedWeapon` 识别当前武器）。
 - **多菜单 / 多通知适配**：见下文。
 - **每个玩家独立同步**：选择与当前解析出的 clipset 写入 player state bag，其他客户端按 change handler 套用。
 - **无轮询**：默认不跑任何 `while true` 循环（见「性能」）。
@@ -110,31 +110,51 @@ ensure RONNIE_TD_KtwrStyles
 | `qb-inventory` / `ps-inventory` / `lj-inventory` | QBCore `PlayerData.items`（`type == 'weapon'`） |
 | `qs-inventory` | 先尝试 `exports['qs-inventory']:GetPlayerItems()`，失败退回 QBCore `PlayerData.items` |
 | `codem-inventory` | 尝试 `codem-inventoryv2` / `codem-inventory` 的常见 client export，失败退回 QBCore |
-| `standalone` | 不读背包；菜单里用 `config/weapons/` 的武器列表，实际识别用 `GetSelectedPedWeapon`（GTA 原版武器轮盘） |
+| `core_inventory` / `mf-inventory` / `origen_inventory` / `tgiann-inventory` / `jaksam_inventory` / `ak47_inventory` / `nd_inventory` / `one_inventory` / `devix-inventory` | 通用 export 探测（`GetPlayerItems` / `GetPlayerInventory` / `GetInventory` / `GetInventoryItems` / `GetItems` 等常见名称，扫描结果里的 `WEAPON_*`），失败退回 QBCore / ESX |
+| `esx` | ESX `PlayerData.inventory`（`es_extended`） |
+| `standalone` | **独立模式**：不读背包，用 GTA5 原版武器轮盘 —— `HasPedGotWeapon(ped, hash)` 枚举 `config/weapons/` 里玩家持有的武器，`GetSelectedPedWeapon` 识别当前武器 |
 
-> 所有 adapter 都用 `pcall` 包住，读不到时显示「没有可用武器」，不会报错崩脚本。
-> 自定义背包可以照 `inventory.lua` 里的 `readers` 表加一个函数（返回 `{ { name, label } }`）。
+- 自动检测顺序（`'auto'`）：`ox_inventory` → `qs-inventory` → `qb-inventory` → `ps-inventory` →
+  `lj-inventory` → `codem-inventory` → `core_inventory` → `mf-inventory` → `origen_inventory` →
+  `tgiann-inventory` → `jaksam_inventory` → `ak47_inventory` → `nd_inventory` → `one_inventory` →
+  `devix-inventory` → `es_extended` → `qb-core` → 独立模式。
+- 所有 adapter 都用 `pcall` 包住，读不到时显示「没有可用武器」，不会报错崩脚本。
+- 自定义背包：在 `inventory.lua` 的 `providers` 表里加一项 `{ detect = '资源名', read = 函数 }`（返回 `{ { name, label } }`）即可。
 
 ### 菜单（`client/modules/menu.lua`）
 
-`Config.MenuProvider`：`'ox_lib'`（默认）/ `'qb-menu'` / `'esx_context'` / `'custom'` / `'auto'`。
+`Config.MenuProvider`：`'ox_lib'`（默认）/ `'qb-menu'` / `'nh-context'` / `'esx_context'` / `'esx_menu_default'` / `'custom'` / `'auto'`。
 菜单定义统一用 ox_lib context 的数据结构，由适配器负责翻译：
 
 - `ox_lib`：`lib.registerContext` / `lib.showContext`；
-- `qb-menu`：把当前菜单转成 `qb-menu` 的 `header / txt / action` 列表后 `exports['qb-menu']:openMenu`；
+- `qb-menu`：转成 `header / txt / action` 列表后 `exports['qb-menu']:openMenu`；
+- `nh-context`：`TriggerEvent('nh-context:sendMenu', items)`，选项通过 `params.event` + `args` 回调；
 - `esx_context`：`ESX.OpenContext('right', elements, onSelect)`；
+- `esx_menu_default`：`ESX.UI.Menu.Open('default', …)`；
 - `custom`：在 `config/init.lua` 里定义 `function Config.CustomMenu(def, show)` 即可接入其他菜单库（def 里有 id/title/menu/options）。
 
 ### 通知（`client/modules/notify.lua`）
 
-`Config.NotifyProvider`：`'ox_lib'`（默认）/ `'okokNotify'` / `'vms_notify'` / `'qb'` / `'esx'` / `'none'`。
+`Config.NotifyProvider`：`'ox_lib'`（默认）/ `'okokNotify'` / `'vms_notify'` / `'esx_notify'` /
+`'mythic_notify'` / `'brutal_notify'` / `'wasabi_notify'` / `'pNotify'` / `'t-notify'` / `'qb'` / `'esx'` / `'none'`。
 
-- `okokNotify`：`exports['okokNotify']:Alert(title, message, 5000, type)`；
-- `vms_notify`：`exports['vms_notify']:Notification(title, message, 5000, color, icon)`；
-- 失败时自动退回 ox_lib 的 `lib.notify`。
+| Provider | 调用方式 |
+| --- | --- |
+| `ox_lib` | `lib.notify({ title, description, type })` |
+| `okokNotify` | `exports['okokNotify']:Alert(title, message, 5000, type)` |
+| `vms_notify` | `exports['vms_notify']:Notification(title, message, 5000, color, icon)` |
+| `esx_notify` | `exports['esx_notify']:Notify(type, message, 5000)` |
+| `mythic_notify` | `exports.mythic_notify:SendAlert(type, message, 5000)` |
+| `brutal_notify` | `exports.brutal_notify:SendAlert(title, message, 5000, type, 'default')` |
+| `wasabi_notify` | `exports.wasabi_notify:notify(type, title, message, 5000)` |
+| `pNotify` | `exports.pNotify:SendNotification({ text, type, timeout })` |
+| `t-notify` | `exports['t-notify']:Notify(title, message, type, 5000)` |
+| `qb` | QBCore `Functions.Notify(message, type, 5000)` |
+| `esx` | `TriggerEvent('esx:showNotification', message)` |
 
-> 说明：**vms_notify（VMS）和 okokNotify（OKOK）是通知库**，不是菜单库；它们通过「通知适配器」接入。
-> 菜单由 ox_lib 提供（默认），或 qb-menu / esx_context / 自定义 `Config.CustomMenu`。
+- 所有通知调用都 `pcall`，失败自动退回 ox_lib 的 `lib.notify`；
+- 说明：**vms_notify（VMS）和 okokNotify（OKOK）是通知库**，不是菜单库；它们通过「通知适配器」接入。
+  菜单由 ox_lib 提供（默认），或 qb-menu / nh-context / esx_context / esx_menu_default / 自定义 `Config.CustomMenu`。
 
 ---
 

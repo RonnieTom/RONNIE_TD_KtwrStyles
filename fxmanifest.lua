@@ -4,7 +4,7 @@ lua54 'yes'
 
 author 'Ronnie TD'
 description 'RONNIE_TD_KtwrStyles · KTWR 武器动作风格（玩家自选 · ox_lib 菜单）'
-version '1.2.0'
+version '1.3.0'
 
 dependencies { 'ox_lib' }
 
