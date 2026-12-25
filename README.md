@@ -1,246 +1,250 @@
 # RONNIE_TD_KtwrStyles
 
+🌐 **Language:** **English** | [简体中文](README.zh-CN.md)
+
 ![KTWR · Ko's Tactical Weapon Reanimations](docs/media/ktwr-banner.jpg)
 
-> FiveM 武器动作风格插件 —— 基于 **Ko's Tactical Weapon Reanimations（KTWR）** 的 41 套战术持枪动作，
-> **每个玩家独立自选**，按手持武器 / 潜行 / 掩体状态自动切换。
+> A FiveM weapon animation system built on **Ko's Tactical Weapon Reanimations (KTWR)** — 41 tactical
+> weapon-handling animations, chosen independently by each player and applied automatically based on
+> the weapon in hand, stealth state and cover state.
 
-**版本** 1.3.0 · **依赖** ox_lib · **可选** ox_inventory 等背包 / 多种菜单与通知库 · **作者** Ronnie TD
+**Version** 1.3.0 · **Requires** ox_lib · **Optional** inventory / menu / notification libraries · **Author** Ronnie TD
 
-## 目录
+## Contents
 
-- [预览](#预览)
-- [安装](#安装)
-- [使用](#使用)
-- [配置](#配置)
-- [适配器](#适配器)
-- [事件驱动与同步](#事件驱动与同步)
-- [目录结构](#目录结构)
-- [排错](#排错)
-- [致谢与声明](#致谢与声明)
-- [更新日志](#更新日志)
+- [Preview](#preview)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Adapters](#adapters)
+- [Event-driven design & sync](#event-driven-design--sync)
+- [Project structure](#project-structure)
+- [Troubleshooting](#troubleshooting)
+- [Credits & notice](#credits--notice)
 
 ---
 
-## 预览
+## Preview
 
-### 动图（LCPDFR 原帖）
+### GIFs (from the LCPDFR page)
 
-| 步枪 · 瞄准 | 步枪 · 持枪 | 持枪跑动 |
+| Rifle · Aiming | Rifle · Holding | Running with weapon |
 | :---: | :---: | :---: |
-| ![步枪瞄准预览](docs/media/ktwr-preview-rifle-aim-1.gif) | ![步枪持枪预览](docs/media/ktwr-preview-rifle-aim-2.gif) | ![持枪跑动预览](docs/media/ktwr-preview-run.gif) |
+| ![Rifle aiming preview](docs/media/ktwr-preview-rifle-aim-1.gif) | ![Rifle holding preview](docs/media/ktwr-preview-rifle-aim-2.gif) | ![Running with weapon preview](docs/media/ktwr-preview-run.gif) |
 
-### 游戏截图（LCPDFR 原帖 20 张中节选）
+### Screenshots (selection from the 20 on the LCPDFR page)
 
 | | | |
 | :---: | :---: | :---: |
-| ![掩体后步枪瞄准](docs/media/lcpdfr-01-rifle-cover.jpg) | ![战术步枪](docs/media/lcpdfr-02-rifle.jpg) | ![手枪持枪](docs/media/lcpdfr-03-pistol-torso.jpg) |
-| ![手枪瞄准](docs/media/lcpdfr-04-pistol-aim.jpg) | ![步枪站姿](docs/media/lcpdfr-05-rifle-stand.jpg) | ![步枪行进](docs/media/lcpdfr-06-rifle-walk.jpg) |
-| ![掩体手枪](docs/media/lcpdfr-07-pistol-cover.jpg) | ![夜战手枪](docs/media/lcpdfr-08-pistol-night.jpg) | |
+| ![Rifle aiming from cover](docs/media/lcpdfr-01-rifle-cover.jpg) | ![Tactical rifle](docs/media/lcpdfr-02-rifle.jpg) | ![Pistol holding](docs/media/lcpdfr-03-pistol-torso.jpg) |
+| ![Pistol aiming](docs/media/lcpdfr-04-pistol-aim.jpg) | ![Rifle stance](docs/media/lcpdfr-05-rifle-stand.jpg) | ![Rifle walking](docs/media/lcpdfr-06-rifle-walk.jpg) |
+| ![Pistol in cover](docs/media/lcpdfr-07-pistol-cover.jpg) | ![Pistol at night](docs/media/lcpdfr-08-pistol-night.jpg) | |
 
 <details>
-<summary><b>风格预览（11 张，来自原版包 [Preview] 图）</b></summary>
+<summary><b>Style previews (11 images from the original pack's [Preview] images)</b></summary>
 
 | | | |
 | :---: | :---: | :---: |
-| ![手枪·移动 Position SUL](docs/media/styles/pistol-move-sul.jpg) | ![手枪·移动 Low Ready](docs/media/styles/pistol-move-low-ready.jpg) | ![手枪·移动 Temple Index](docs/media/styles/pistol-move-temple-index.jpg) |
-| 手枪 · 移动 — Position SUL | 手枪 · 移动 — Low Ready | 手枪 · 移动 — Temple Index |
-| ![手枪·移动 Chest Ready](docs/media/styles/pistol-move-chest-ready.jpg) | ![手枪·掩体 Position SUL](docs/media/styles/pistol-cover-sul.jpg) | ![手枪·潜行 Compressed Ready](docs/media/styles/pistol-stealth-compressed-ready.jpg) |
-| 手枪 · 移动 — Chest Ready | 手枪 · 掩体 — Position SUL | 手枪 · 潜行 — Compressed Ready |
-| ![步枪·移动 Position SUL](docs/media/styles/rifle-move-sul.jpg) | ![步枪·移动 Low Ready](docs/media/styles/rifle-move-low-ready.jpg) | ![步枪·移动 High Port](docs/media/styles/rifle-move-high-port.jpg) |
-| 步枪 · 移动 — Position SUL | 步枪 · 移动 — Low Ready | 步枪 · 移动 — High Port |
-| ![步枪·移动 Relaxed Cradle](docs/media/styles/rifle-move-relaxed-cradle.jpg) | ![步枪·潜行 High Ready](docs/media/styles/rifle-stealth-high-ready.jpg) | |
-| 步枪 · 移动 — Relaxed Cradle | 步枪 · 潜行 — High Ready | |
+| ![Pistol · Movement — Position SUL](docs/media/styles/pistol-move-sul.jpg) | ![Pistol · Movement — Low Ready](docs/media/styles/pistol-move-low-ready.jpg) | ![Pistol · Movement — Temple Index](docs/media/styles/pistol-move-temple-index.jpg) |
+| Pistol · Movement — Position SUL | Pistol · Movement — Low Ready | Pistol · Movement — Temple Index |
+| ![Pistol · Movement — Chest Ready](docs/media/styles/pistol-move-chest-ready.jpg) | ![Pistol · Cover — Position SUL](docs/media/styles/pistol-cover-sul.jpg) | ![Pistol · Stealth — Compressed Ready](docs/media/styles/pistol-stealth-compressed-ready.jpg) |
+| Pistol · Movement — Chest Ready | Pistol · Cover — Position SUL | Pistol · Stealth — Compressed Ready |
+| ![Rifle · Movement — Position SUL](docs/media/styles/rifle-move-sul.jpg) | ![Rifle · Movement — Low Ready](docs/media/styles/rifle-move-low-ready.jpg) | ![Rifle · Movement — High Port](docs/media/styles/rifle-move-high-port.jpg) |
+| Rifle · Movement — Position SUL | Rifle · Movement — Low Ready | Rifle · Movement — High Port |
+| ![Rifle · Movement — Relaxed Cradle](docs/media/styles/rifle-move-relaxed-cradle.jpg) | ![Rifle · Stealth — High Ready](docs/media/styles/rifle-stealth-high-ready.jpg) | |
+| Rifle · Movement — Relaxed Cradle | Rifle · Stealth — High Ready | |
 
 </details>
 
 ---
 
-## 安装
+## Installation
 
-1. 把整个 `RONNIE_TD_KtwrStyles` 文件夹放进服务器的 `resources/`。
-2. 在 `server.cfg` 加入：
+1. Drop the whole `RONNIE_TD_KtwrStyles` folder into your server's `resources/`.
+2. Add this to `server.cfg`:
 
 ```cfg
 ensure ox_lib
 ensure RONNIE_TD_KtwrStyles
 ```
 
-**环境要求**
+**Requirements**
 
-| 项目 | 要求 |
+| Item | Requirement |
 | --- | --- |
-| 游戏 | GTA V（FiveM） |
-| 服务端 | FXServer，`lua54 'yes'` |
-| 必需依赖 | [`ox_lib`](https://github.com/overextended/ox_lib)（`lib.onCache` / `lib.notify`） |
-| 可选依赖 | 背包（`ox_inventory` 等）、菜单库、通知库，见[适配器](#适配器) |
+| Game | GTA V (FiveM) |
+| Server | FXServer, `lua54 'yes'` |
+| Required | [`ox_lib`](https://github.com/overextended/ox_lib) (`lib.onCache` / `lib.notify`) |
+| Optional | inventory (`ox_inventory`, etc.), menu and notification libraries — see [Adapters](#adapters) |
 
-- 装了 `ox_inventory`（或其它支持的背包）才能读背包里的武器；不装也能用「独立模式」（GTA 原版武器轮盘）。
-- 与其它会修改武器移动 clipset 的资源（其它武器动作插件）会互相覆盖，请只保留一个。
+- An inventory such as `ox_inventory` (or another supported one) is only needed to read the weapons a player carries; without one, the resource still works in **standalone mode** (GTA V weapon wheel).
+- Other resources that change weapon movement clipsets (other weapon animation packs) will override each other — keep only one enabled.
 
 ---
 
-## 使用
+## Usage
 
-| 指令 | 说明 |
+| Command | Description |
 | --- | --- |
-| `/ktwrstyle` | 打开持枪姿势菜单 |
-| `/ktwrdebug` | 在 F8 打印当前选择和 clipset 加载状态 |
+| `/ktwrstyle` | Open the weapon stance menu |
+| `/ktwrdebug` | Print the current selection and clipset load state to F8 |
 
-**导出**（可传父菜单 id，用于返回）：
+**Export** (the parent menu id is optional and used for back navigation):
 
 ```lua
 exports.RONNIE_TD_KtwrStyles:openStyleMenu('ox_inventory_settings')
 ```
 
-**菜单**
+**Menu**
 
 ```
-持枪姿势
-├─ 默认持枪姿势  →  手枪·移动 / 步枪·移动 / 手枪·潜行 / 步枪·潜行 / 手枪·掩体
-├─ 指定武器持枪姿势  →  选武器 → 移动 / 潜行 / 掩体
-└─ 全部恢复默认
+Weapon Stance
+├─ Default stances       →  Pistol · Movement / Rifle · Movement / Pistol · Stealth / Rifle · Stealth / Pistol · Cover
+├─ Per-weapon stances    →  select a weapon → Movement / Stealth / Cover
+└─ Reset all to default
 ```
 
-**套用规则**
+> The in-game labels ship in Simplified Chinese. To localize them, edit the `label` fields in
+> `config/animations/*.lua` and `config/weapons/*.lua`; menu titles and notification strings are in `client/main.lua`.
 
-| 情况 | 使用 |
+**Application rules**
+
+| Situation | Style used |
 | --- | --- |
-| 手枪组（含电击枪、胡椒喷雾等配置内武器） | 手枪 · 移动 / 潜行 / 掩体 |
-| 步枪组（SMG / 步枪 / 霰弹枪 / 狙击枪 / 机枪等） | 步枪 · 移动 / 潜行 |
-| 空手潜行 | `ktwr_stealth_unarmed` |
-| 未选择任何风格 | 游戏原版 |
-| 指定武器姿势 vs 默认分类 | 指定武器优先 |
-| 死亡 / 上车 | 自动清除，复活 / 下车后恢复 |
+| Pistol group (includes stun gun, pepper spray and other configured weapons) | Pistol · Movement / Stealth / Cover |
+| Rifle group (SMG / rifle / shotgun / sniper / MG, etc.) | Rifle · Movement / Stealth |
+| Unarmed + stealth | `ktwr_stealth_unarmed` |
+| No style selected | Game default |
+| Per-weapon override vs default category | Per-weapon override wins |
+| Death / entering a vehicle | Cleared automatically; restored on respawn / exit |
 
-- 选择保存在 KVP：`ktwr_style_v2`（自动兼容读取旧 `ktwr_style_v1`）。
-- `config/weapons/` 里没有列出的武器，会按 GTA 武器组自动归类（`GROUP_PISTOL` 等 → 手枪；SMG / RIFLE / SHOTGUN / SNIPER / MG / HEAVY → 步枪）。
+- Selection is stored in KVP `ktwr_style_v2` (falls back to reading the legacy `ktwr_style_v1`).
+- Weapons not listed in `config/weapons/` fall back to the GTA weapon group (`GROUP_PISTOL` → pistol; SMG / RIFLE / SHOTGUN / SNIPER / MG / HEAVY → rifle).
 
 ---
 
-## 配置
+## Configuration
 
 ```
 config/
-├─ init.lua                主开关
+├─ init.lua                main switches
 ├─ weapons/
-│  ├─ pistol.lua           手枪类武器
-│  └─ rifle.lua            步枪类武器
+│  ├─ pistol.lua           pistol-class weapons
+│  └─ rifle.lua            rifle-class weapons
 └─ animations/
-   ├─ pistol_move.lua      手枪 · 移动
-   ├─ rifle_move.lua       步枪 · 移动
-   ├─ pistol_stealth.lua   手枪 · 潜行
-   ├─ rifle_stealth.lua    步枪 · 潜行
-   └─ cover.lua            手枪 · 掩体
+   ├─ pistol_move.lua      Pistol · Movement
+   ├─ rifle_move.lua       Rifle · Movement
+   ├─ pistol_stealth.lua   Pistol · Stealth
+   ├─ rifle_stealth.lua    Rifle · Stealth
+   └─ cover.lua             Pistol · Cover
 ```
 
 ### `config/init.lua`
 
-| 配置 | 默认 | 说明 |
+| Setting | Default | Description |
 | --- | --- | --- |
-| `Config.UseCore` | `true` | **核心配置**：启用「默认持枪姿势」（按分类选择）。`false` 时只使用「指定武器姿势」 |
-| `Config.UseInventory` | `true` | **背包配置**：`true` 读背包武器；`false` = 独立模式（GTA5 原版武器轮盘） |
-| `Config.InventoryProvider` | `'auto'` | 背包适配器，见[背包](#背包) |
-| `Config.MenuProvider` | `'auto'` | 菜单适配器，见[菜单](#菜单) |
-| `Config.NotifyProvider` | `'auto'` | 通知适配器，见[通知](#通知) |
-| `Config.UpdateInterval` | `500` | 潜行检测间隔（ms），**仅在已选风格时才会启动这个监听** |
-| `Config.UnarmedStealth` | `'ktwr_stealth_unarmed'` | 空手潜行 clipset |
-| `Config.Debug` | `false` | 调试日志（F8） |
+| `Config.UseCore` | `true` | **Core config**: enables the default stances (chosen per category). `false` = use only per-weapon stances |
+| `Config.UseInventory` | `true` | **Inventory config**: `true` reads weapons from the inventory; `false` = standalone mode (GTA V weapon wheel) |
+| `Config.InventoryProvider` | `'auto'` | Inventory adapter, see [Inventory](#inventory) |
+| `Config.MenuProvider` | `'auto'` | Menu adapter, see [Menus](#menus) |
+| `Config.NotifyProvider` | `'auto'` | Notification adapter, see [Notifications](#notifications) |
+| `Config.UpdateInterval` | `500` | Stealth check interval (ms); **only runs while a style is selected** |
+| `Config.UnarmedStealth` | `'ktwr_stealth_unarmed'` | clipset used for unarmed stealth |
+| `Config.Debug` | `false` | Debug logs (F8) |
 
 ### `config/weapons/`
 
-`pistol.lua` / `rifle.lua`，每项 `{ name = 'WEAPON_xxx', label = '中文名' }`。
+`pistol.lua` / `rifle.lua`, each entry is `{ name = 'WEAPON_xxx', label = 'Display name' }`.
 
-- 在哪个文件里 → 就用手枪还是步枪的姿势；
-- 不在这两个文件里的武器 → 运行时按 GTA 武器组兜底判断；
-- 加新武器、调整归类，直接改这两个文件。
+- Weapons listed in a file use that file's stance group (pistol or rifle).
+- Weapons not listed in either file fall back to the GTA weapon group at runtime.
+- To add weapons or change their group, edit these two files.
 
 ```lua
--- config/weapons/pistol.lua 示例
+-- config/weapons/pistol.lua
 Config.Weapons['pistol'] = {
-    { name = 'WEAPON_PISTOL', label = '手枪' },
-    { name = 'WEAPON_COMBATPISTOL', label = '战斗手枪' },
+    { name = 'WEAPON_PISTOL', label = 'Pistol' },
+    { name = 'WEAPON_COMBATPISTOL', label = 'Combat Pistol' },
 }
 ```
 
 ### `config/animations/`
 
-每个文件是一个分类（`Config.Categories` 按 fxmanifest 的加载顺序排列）：
+Each file is one category (`Config.Categories` follows the load order in `fxmanifest.lua`):
 
 ```lua
 Config.Categories[#Config.Categories + 1] = {
-    key = 'pistolMove',           -- 分类 key
-    label = '手枪 · 移动',          -- 菜单显示
-    field = 'move',               -- move / stealth / cover（用于“指定武器”）
+    key = 'pistolMove',           -- category key
+    label = 'Pistol · Movement',  -- menu label
+    field = 'move',               -- move / stealth / cover (used for per-weapon overrides)
     styles = {
-        { label = 'SUL姿势', clipset = 'ktwr_p_move_positionsul' },
+        { label = 'SUL Stance', clipset = 'ktwr_p_move_positionsul' },
         -- ...
     },
 }
 ```
 
-- 新增分类：新建一个 `config/animations/xxx.lua`，并把它加进 `fxmanifest.lua` 的 `shared_scripts`；
-- `clipset` 必须与 `data/clip_sets.xml`、`stream/` 里的名称一致。
+- To add a category: create `config/animations/xxx.lua` and add it to `shared_scripts` in `fxmanifest.lua`.
+- `clipset` must match the names in `data/clip_sets.xml` and `stream/`.
 
 ---
 
-## 适配器
+## Adapters
 
-所有 `Config.*Provider` 都支持 `'auto'`（自动检测已启动的资源）或手动指定。所有适配器调用都包在 `pcall` 里，失败会安全回退，不会崩脚本。
+All `Config.*Provider` options accept `'auto'` (detect started resources) or an explicit name. Every adapter call is wrapped in `pcall`, so a missing library falls back safely instead of breaking the resource.
 
-### 背包
+### Inventory
 
-`Config.InventoryProvider`：
+`Config.InventoryProvider`:
 
-| Provider | 读取方式 |
+| Provider | How weapons are read |
 | --- | --- |
 | `ox_inventory` | `GetPlayerItems()` + `Items()` |
-| `qb-inventory` / `ps-inventory` / `lj-inventory` | QBCore `PlayerData.items`（`type == 'weapon'`） |
-| `qs-inventory` | 先试 `exports['qs-inventory']:GetPlayerItems()`，再退 QBCore |
-| `codem-inventory` | 先试 `codem-inventoryv2` / `codem-inventory` 的常见 export，再退 QBCore |
-| `core_inventory` · `mf-inventory` · `origen_inventory` · `tgiann-inventory` · `jaksam_inventory` · `ak47_inventory` · `nd_inventory` · `one_inventory` · `devix-inventory` | 通用 export 探测（`GetPlayerItems` / `GetPlayerInventory` / `GetInventory` / `GetInventoryItems` / `GetItems` 等）→ 失败退 QBCore / ESX |
+| `qb-inventory` / `ps-inventory` / `lj-inventory` | QBCore `PlayerData.items` (`type == 'weapon'`) |
+| `qs-inventory` | Tries `exports['qs-inventory']:GetPlayerItems()`, then falls back to QBCore |
+| `codem-inventory` | Tries the common exports of `codem-inventoryv2` / `codem-inventory`, then QBCore |
+| `core_inventory` · `mf-inventory` · `origen_inventory` · `tgiann-inventory` · `jaksam_inventory` · `ak47_inventory` · `nd_inventory` · `one_inventory` · `devix-inventory` | Generic export probing (`GetPlayerItems` / `GetPlayerInventory` / `GetInventory` / `GetInventoryItems` / `GetItems`, etc.) → falls back to QBCore / ESX |
 | `esx` | ESX `PlayerData.inventory` |
-| `standalone` | **独立模式**：不读背包，用 GTA5 原版武器轮盘（`HasPedGotWeapon` 枚举玩家持有的武器） |
+| `standalone` | **Standalone**: no inventory; GTA V weapon wheel (`HasPedGotWeapon` enumerates the weapons the player holds) |
 
-**自动检测顺序**：`ox_inventory` → `qs-inventory` → `qb-inventory` → `ps-inventory` → `lj-inventory` → `codem-inventory` → `core_inventory` → `mf-inventory` → `origen_inventory` → `tgiann-inventory` → `jaksam_inventory` → `ak47_inventory` → `nd_inventory` → `one_inventory` → `devix-inventory` → `es_extended` → `qb-core` → 独立模式。
+**Auto-detection order**: `ox_inventory` → `qs-inventory` → `qb-inventory` → `ps-inventory` → `lj-inventory` → `codem-inventory` → `core_inventory` → `mf-inventory` → `origen_inventory` → `tgiann-inventory` → `jaksam_inventory` → `ak47_inventory` → `nd_inventory` → `one_inventory` → `devix-inventory` → `es_extended` → `qb-core` → standalone.
 
-**独立模式**（`Config.UseInventory = false`）：菜单里的武器列表来自 `HasPedGotWeapon`（玩家当前持有），
-当前手持武器由 `GetSelectedPedWeapon` 识别 —— 完全不依赖背包。
+**Standalone mode** (`Config.UseInventory = false`): the weapon list in the menu comes from `HasPedGotWeapon` (weapons the player currently holds), and the weapon in hand is identified with `GetSelectedPedWeapon` — no inventory dependency at all.
 
-**自定义背包**：在 `client/modules/inventory.lua` 的 `providers` 表里加一项：
+**Custom inventory**: add an entry to the `providers` table in `client/modules/inventory.lua`:
 
 ```lua
 ['my_inventory'] = {
-    detect = 'my_inventory',           -- 资源名
-    read = function()                  -- 返回 { { name = 'WEAPON_XXX', label = '名称' }, ... }
+    detect = 'my_inventory',           -- resource name
+    read = function()                  -- return { { name = 'WEAPON_XXX', label = 'Name' }, ... }
         return myExport()
     end,
 },
 ```
 
-### 菜单
+### Menus
 
-`Config.MenuProvider`：
+`Config.MenuProvider`:
 
-| Provider | 打开方式 |
+| Provider | How the menu is opened |
 | --- | --- |
-| `ox_lib`（默认） | `lib.registerContext` / `lib.showContext` |
+| `ox_lib` (default) | `lib.registerContext` / `lib.showContext` |
 | `qb-menu` | `exports['qb-menu']:openMenu({ header, txt, action })` |
-| `nh-context` | `TriggerEvent('nh-context:sendMenu', items)`（选项用 `params.event` 回调） |
+| `nh-context` | `TriggerEvent('nh-context:sendMenu', items)` (options call back via `params.event`) |
 | `esx_context` | `ESX.OpenContext('right', elements, onSelect)` |
 | `esx_menu_default` | `ESX.UI.Menu.Open('default', …)` |
-| `custom` | 在 `config/init.lua` 里写 `function Config.CustomMenu(def, show)`，自己接菜单库 |
+| `custom` | Define `function Config.CustomMenu(def, show)` in `config/init.lua` and plug in your own menu library |
 
-菜单定义统一用 ox_lib context 的数据结构（`id / title / menu / options`），由适配器翻译成对应菜单库的格式。
-接入其它菜单库时，在 `config/init.lua` 里实现 `Config.CustomMenu`：
+Menus are defined with the ox_lib context structure (`id / title / menu / options`) and translated by the adapter into the format of the chosen menu library.
+To plug in another menu library, implement `Config.CustomMenu` in `config/init.lua`:
 
 ```lua
 -- Config.MenuProvider = 'custom'
 function Config.CustomMenu(def, show)
     -- def = {
     --     id = 'ktwr_style:main',
-    --     title = '持枪姿势',
-    --     menu = nil,              -- 父菜单 id（返回键用）
+    --     title = 'Weapon Stance',
+    --     menu = nil,              -- parent menu id (for the back button)
     --     options = {
     --         { title = '…', description = '…', icon = '…', arrow = true, onSelect = function() end },
     --     },
@@ -249,13 +253,13 @@ function Config.CustomMenu(def, show)
 end
 ```
 
-### 通知
+### Notifications
 
-`Config.NotifyProvider`：
+`Config.NotifyProvider`:
 
-| Provider | 调用 |
+| Provider | Call |
 | --- | --- |
-| `ox_lib`（默认） | `lib.notify({ title, description, type })` |
+| `ox_lib` (default) | `lib.notify({ title, description, type })` |
 | `okokNotify` | `exports['okokNotify']:Alert(title, message, 5000, type)` |
 | `vms_notify` | `exports['vms_notify']:Notification(title, message, 5000, color, icon)` |
 | `esx_notify` | `exports['esx_notify']:Notify(type, message, 5000)` |
@@ -266,54 +270,54 @@ end
 | `t-notify` | `exports['t-notify']:Notify(title, message, type, 5000)` |
 | `qb` / `qbcore` | QBCore `Functions.Notify(message, type, 5000)` |
 | `esx` | `TriggerEvent('esx:showNotification', message)` |
-| `none` | 不提示 |
+| `none` | No notifications |
 
-> 通知调用失败会自动退回 `lib.notify`。
-> `'auto'` 会依次检测 `okokNotify` → `vms_notify` → `esx_notify` → `mythic_notify` → `brutal_notify` →
-> `wasabi_notify` → `pNotify` → `t-notify`，都没启动时使用 `ox_lib`。
+> If a notification call fails, it falls back to `lib.notify`.
+> `'auto'` checks `okokNotify` → `vms_notify` → `esx_notify` → `mythic_notify` → `brutal_notify` →
+> `wasabi_notify` → `pNotify` → `t-notify`, and uses `ox_lib` if none of them is started.
 
 ---
 
-## 事件驱动与同步
+## Event-driven design & sync
 
-**没有常驻 `while true` 轮询**。只有事件或状态变化时才会计算与套用：
+**There is no persistent `while true` polling.** Work is only done when an event or state change happens:
 
 ```
-菜单 onSelect
+menu onSelect
 lib.onCache('weapon' | 'ped' | 'vehicle')
-潜行监听（仅在已选风格时存在）
+stealth watcher (exists only while a style is selected)
         │
         ▼
-   pushResolved()  ← 根据 武器组 / 潜行 / 覆盖选择 算出 clipset
+   pushResolved()  ← resolves the clipset from weapon group / stealth / overrides
         │
-        ├─ 本地直接 applyResolved(ped, res)
+        ├─ applyResolved(ped, res) locally
         └─ TriggerServerEvent('ktwr_style:state', res)
-                 │  server/main.lua 白名单校验
+                 │  allow-list validation in server/main.lua
                  ▼
         Player(src).state:set('ktwrResolved', clean, true)
-                 │  state bag 复制给所有客户端
+                 │  state bag replicated to all clients
                  ▼
         AddStateBagChangeHandler('ktwrResolved') → applyResolved(ped, res)
 ```
 
-| 触发点 | 方式 |
+| Trigger | Mechanism |
 | --- | --- |
-| 切换武器 | `lib.onCache('weapon', …)` |
-| 换 ped / 死亡复活 | `lib.onCache('ped', …)` |
-| 上下车 | `lib.onCache('vehicle', …)` |
-| 菜单改选择 | `onSelect` 里 `pushResolved()` |
-| 其他玩家 | `AddStateBagChangeHandler('ktwrResolved', …)` |
-| 潜行切换 | 已选风格时启动的临时监听线程，取消选择后自动退出 |
-| clipset 加载 | `whenLoaded()` 临时线程，加载完成即退出 |
-| 启动 | 一次性 `GetActivePlayers()` 扫描 + 初始 `pushResolved()` |
+| Weapon switch | `lib.onCache('weapon', …)` |
+| Ped change / respawn | `lib.onCache('ped', …)` |
+| Entering / leaving a vehicle | `lib.onCache('vehicle', …)` |
+| Menu selection | `pushResolved()` inside `onSelect` |
+| Other players | `AddStateBagChangeHandler('ktwrResolved', …)` |
+| Stealth toggle | Temporary watcher started when a style is selected; stops when nothing is selected |
+| clipset loading | Temporary `whenLoaded()` thread; exits once loaded |
+| Startup | One-off `GetActivePlayers()` scan + initial `pushResolved()` |
 
-- 未选择任何风格时：不跑检测、不套用；
-- 状态同步走 state bag（`ktwrStyle` 保存选择、`ktwrResolved` 保存当前解析结果），不轮询周围玩家；
-- 所有对 ped 的修改在 `clearPed` / `onResourceStop` 里会 reset 回原版。
+- With no style selected: no checking and no applying.
+- Sync uses state bags (`ktwrStyle` stores the selection, `ktwrResolved` the resolved result) — no polling of nearby players.
+- Every change made to a ped is reset in `clearPed` / `onResourceStop`.
 
 ---
 
-## 目录结构
+## Project structure
 
 ```
 RONNIE_TD_KtwrStyles/
@@ -323,60 +327,42 @@ RONNIE_TD_KtwrStyles/
 │  ├─ weapons/{pistol,rifle}.lua
 │  └─ animations/{pistol_move,rifle_move,pistol_stealth,rifle_stealth,cover}.lua
 ├─ client/
-│  ├─ main.lua                 菜单、选择、解析、状态同步
+│  ├─ main.lua                 menus, selection, resolution, sync
 │  └─ modules/
-│     ├─ menu.lua              菜单适配器
-│     ├─ notify.lua            通知适配器
-│     └─ inventory.lua         背包适配器
+│     ├─ menu.lua              menu adapter
+│     ├─ notify.lua            notification adapter
+│     └─ inventory.lua         inventory adapter
 ├─ server/
-│  └─ main.lua                 校验 + state bag
-├─ data/clip_sets.xml          41 个 clipset（fwClipSetManager）
-├─ stream/                     41 个动画字典（ktwr_*.ycd）
-├─ docs/media/                 截图 / GIF 素材（来自 LCPDFR 原帖与 KTWR 原包）
-└─ README.md
+│  └─ main.lua                 validation + state bag
+├─ data/clip_sets.xml          41 clipsets (fwClipSetManager)
+├─ stream/                     41 animation dictionaries (ktwr_*.ycd)
+├─ docs/media/                 screenshots / GIFs (LCPDFR page & original KTWR pack)
+├─ README.md                   English (this file)
+└─ README.zh-CN.md             简体中文
 ```
 
 ---
 
-## 排错
+## Troubleshooting
 
-- **clipset 加载失败**：检查 `stream/` 与 `data/clip_sets.xml` 是否完整；F8 里看 `[RONNIE_TD_KtwrStyles] clipset 加载失败: <name>`。
-- **`/ktwrdebug`**：打印各分类当前选择、是否 loaded、已设置的武器覆盖。
-- **读不到背包武器**：看 `Config.InventoryProvider` 是否指向正确的背包；也可设 `Config.UseInventory = false` 用独立模式。
-- **没有菜单/通知**：确认 `Config.MenuProvider` / `Config.NotifyProvider`；`ox_lib` 必须在 `ensure` 列表里。
-- **换风格时崩溃**：确认用的是本仓库的 `stream/`（已做动画哈希唯一化），不要混用原版未改哈希的 YCD。
-- **修改配置后不生效**：`restart RONNIE_TD_KtwrStyles`。
-- **调日志**：`Config.Debug = true` 后 F8 会打印 `clipset 已加载` / `切换: A -> B`。
-
----
-
-## 致谢与声明
-
-- **动画**：Ko's Tactical Weapon Reanimations 1.2.0 —— 作者 **Mr.KobraX**（[LCPDFR 原帖](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)）。
-  本项目对动画数据做了哈希唯一化与 clipset 重打包，仅作整合；动画版权归原作者所有，请遵守原资源使用条款。
-- **图片素材**：`docs/media/` 下的游戏截图 / GIF 来自 [LCPDFR 原帖](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) 的截图库；
-  风格预览来自原版包内 `[Preview]` 图。图片版权归原作者所有。
-- **脚本**：Ronnie TD。
-- **声明**：本资源免费发布，可自由用于 FiveM 服务器；请勿倒卖，或去除致谢后二次发布。
+- **clipset failed to load**: check that `stream/` and `data/clip_sets.xml` are complete; look for `[RONNIE_TD_KtwrStyles] clipset 加载失败: <name>` in F8.
+- **`/ktwrdebug`**: prints the current selection per category, whether each clipset is loaded, and the configured per-weapon overrides.
+- **No weapons read from the inventory**: check that `Config.InventoryProvider` points at the right inventory; you can also set `Config.UseInventory = false` to use standalone mode.
+- **No menu / notifications**: check `Config.MenuProvider` / `Config.NotifyProvider`; `ox_lib` must be in your `ensure` list.
+- **Crash when switching styles**: make sure you use the `stream/` from this repository (animation hashes have been made unique) and do not mix in the original YCD files.
+- **Config changes not taking effect**: `restart RONNIE_TD_KtwrStyles`.
+- **Verbose logs**: with `Config.Debug = true`, F8 logs `clipset 已加载` and `切换: A -> B`.
 
 ---
 
-## 更新日志
+## Credits & notice
 
-### 1.3.0
-- 扩展背包适配：`core_inventory` / `mf-inventory` / `origen_inventory` / `tgiann-inventory` / `jaksam_inventory` / `ak47_inventory` / `nd_inventory` / `one_inventory` / `devix-inventory` / `esx`；
-- 通用 export 探测 + QBCore / ESX 回退；独立模式改用 `HasPedGotWeapon` 枚举 GTA 原版武器轮盘；
-- 新增菜单：`nh-context`、`esx_menu_default`；
-- 新增通知：`esx_notify`、`mythic_notify`、`brutal_notify`、`wasabi_notify`、`pNotify`、`t-notify`。
+- **Animations**: Ko's Tactical Weapon Reanimations 1.2.0 by **Mr.KobraX** ([LCPDFR page](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/)).
+  This project re-packs the animation data (unique hashes + clipsets) for integration only; all animation rights belong to the original author — follow the terms of the original resource.
+- **Image assets**: gameplay screenshots / GIFs in `docs/media/` come from the [LCPDFR page](https://www.lcpdfr.com/downloads/gta5mods/character/54273-kos-tactical-weapon-reanimations/) gallery; the style previews come from the `[Preview]` images inside the original pack. All image rights belong to the original author.
+- **Script**: Ronnie TD.
+- **Notice**: This resource is released for free and may be used on any FiveM server. Please do not resell it, or republish it without the credits.
 
-### 1.2.0
-- 配置拆分到 `config/weapons/`、`config/animations/`，主开关在 `config/init.lua`；
-- 重构为纯事件驱动（`lib.onCache` + state bag），去掉常驻轮询线程；
-- 新增背包 / 菜单 / 通知适配器。
+**Changelog**: release notes are published on the [Releases](https://github.com/RonnieTom/RONNIE_TD_KtwrStyles/releases) page.
 
-### 1.1.0
-- 新增「指定武器持枪姿势」、`openStyleMenu(parentId)` 导出；
-- 动画哈希唯一化（动画 Hash / Unknown1C / Sequence Hash）。
-
-### 1.0.0
-- 初始版本：41 个 KTWR 风格、ox_lib 菜单、KVP 保存、state bag 同步。
+**Translations**: this README is available in [English](README.md) and [简体中文](README.zh-CN.md). To add a language, copy `README.md` to `README.<lang>.md`, translate it, and add it to the language bar at the top.
