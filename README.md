@@ -1,6 +1,6 @@
 # RONNIE_TD_KtwrStyles
 
-五M（FiveM）武器动作风格插件：基于 **Ko's Tactical Weapon Reanimations（KTWR）** 的 41 套持枪风格，
+FiveM 武器动作风格插件：基于 **Ko's Tactical Weapon Reanimations（KTWR）** 的 41 套持枪风格，
 做成**每个玩家可以独立选择**的持枪姿势系统。依赖 [ox_lib](https://github.com/overextended/ox_lib)；
 读取背包武器时可选依赖 [ox_inventory](https://github.com/overextended/ox_inventory)。
 
